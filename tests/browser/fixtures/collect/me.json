@@ -1,0 +1,9 @@
+{
+  "id": "admin",
+  "name": "Workspace Administrator",
+  "email": "admin@finpilot-demo.example",
+  "role": "admin",
+  "token_limit": 3000000,
+  "active": true,
+  "created_at": "2026-11-30T02:55:00Z"
+}

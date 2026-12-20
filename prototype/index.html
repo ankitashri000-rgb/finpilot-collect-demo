@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>FinPilot AI · Receivables</title><link href="/assets/app.css?v=541f393a7965" rel="stylesheet"/><link href="/assets/hub.css?v=e71166d6b5ed" rel="stylesheet"/><script defer="" src="/assets/vendor/lucide.js?v=857bd2f08ac8"></script><script defer="" src="/assets/dashboard.js?v=95a416ca507c"></script><script defer="" src="/assets/netsuite-import.js?v=5e6b52a61344"></script><script defer="" src="/assets/reconciliation-input.js?v=ed3991eec8f8"></script><script defer="" src="/assets/copilot-markdown.js?v=aac5d49d22bf"></script><script defer="" src="/assets/hub.js?v=c1f34961e5ad"></script><script defer="" src="/assets/bindings.js?v=55ae1a93eef8"></script><script defer="" src="/assets/treasury.js?v=6b5ef7ff7106"></script><script defer src="/assets/payment-cases.js?v=be0a5fe11cb8"></script></head><body class="bg-slate-50 text-slate-800 min-h-screen font-sans">
+<section class="login-screen" hidden="" id="login-screen"><div class="login-card"><p class="eyebrow">FINPILOT AI</p><h1 class="text-2xl font-extrabold mt-3">Sign in to your workspace</h1><p class="text-slate-500 mt-2 mb-6">Reconcile cash, review evidence, and keep every decision traceable.</p><form id="login-form"><label for="login-user">Username</label><input autocomplete="username" id="login-user" required=""/><label for="login-password">Password</label><input autocomplete="current-password" id="login-password" required="" type="password"/><button class="primary w-full mt-5" type="submit">Sign in</button><p class="error" id="login-error" role="alert"></p></form></div></section>
+<div hidden="" id="app-shell"><header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-subtle">
+<!-- Main Navigation Bar -->
+<div class="w-full px-6 2xl:px-8 py-2.5 flex items-center justify-between bg-white">
+<!-- Left: Brand Logo & Title -->
+<div class="flex items-center space-x-4">
+
+<div class="h-6 w-px bg-slate-200"></div>
+<div>
+<div>
+<span class="text-base font-extrabold tracking-tight text-slate-900">FinPilot AI</span>
+</div>
+<p class="text-[11px] text-slate-500 font-medium">Automated Receivables Prioritisation, Remittance Reconciliation &amp; Dunning Governance</p>
+</div>
+</div>
+<!-- Right: Functional Controls -->
+<div class="flex items-center space-x-4">
+<!-- Currency Engine Toggle -->
+<div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 shadow-2xs">
+<button class="px-2.5 py-1 text-xs font-bold rounded-md bg-white text-slate-900 shadow-xs transition-all cursor-pointer" id="curr-inr-btn">
+            INR (₹)
+          </button>
+<button class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition-all cursor-pointer" id="curr-usd-btn">
+            USD ($)
+          </button>
+</div>
+<div class="h-5 w-px bg-slate-200 hidden md:block"></div>
+<!-- Role-Based Access Control (RBAC) -->
+<div class="flex items-center space-x-2">
+<div class="flex items-center space-x-1.5 text-xs text-slate-500 font-semibold hidden lg:flex">
+<i class="w-4 h-4 text-emerald-600" data-lucide="shield-check"></i>
+<span>Active Role:</span>
+</div>
+<button class="text-xs font-bold text-slate-700" id="user-badge" title="Your account and password" type="button"></button>
+</div>
+<div class="h-5 w-px bg-slate-200 hidden md:block"></div>
+<!-- AI Agent Live API Config Button -->
+<button class="flex items-center space-x-1.5 px-3 py-1.5 text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-lg border border-indigo-200 shadow-xs transition-all hover:scale-[1.02] cursor-pointer" id="bind-48" title="Configure AI Agent Connection">
+<i class="w-3.5 h-3.5 text-indigo-600" data-lucide="cloud-lightning"></i>
+<span id="foundry-conn-status">Integrations</span>
+</button>
+<!-- Reload Live Demo Dataset Button -->
+<button class="flex items-center space-x-1.5 px-3 py-1.5 text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white rounded-lg shadow-xs transition-all hover:scale-[1.02] cursor-pointer" id="bind-51" title="Sign out of your workspace">Sign out</button>
+</div>
+</div>
+<!-- Active AM Data Isolation Alert Banner -->
+<!-- MAIN APP NAVIGATION TABS -->
+<div class="w-full px-6 2xl:px-8 flex space-x-8 border-t border-slate-200 bg-white shadow-2xs">
+<button class="py-3 px-1 border-b-2 border-brand-red text-xs font-extrabold text-brand-red flex items-center space-x-2 transition-colors cursor-pointer" id="nav-tab-dashboard">
+<i class="w-4 h-4" data-lucide="layout-dashboard"></i>
+<span>Dashboard</span>
+</button>
+<button class="py-3 px-1 border-b-2 border-transparent text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center space-x-2 transition-colors cursor-pointer" id="nav-tab-ledger">
+<i class="w-4 h-4" data-lucide="table"></i>
+<span>Invoices</span>
+<span class="ml-1 px-1.5 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-700 rounded-full border border-slate-200" id="badge-ledger-count">0 Invoices</span>
+</button>
+<button class="py-3 px-1 border-b-2 border-transparent text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center space-x-2 transition-colors cursor-pointer" id="nav-tab-warroom">
+<i class="w-4 h-4" data-lucide="users"></i>
+<span>Collections Team</span>
+<span class="ml-1 px-1.5 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-600 rounded-full border border-slate-200" id="badge-warroom-count">0 At Risk</span>
+</button>
+<button class="py-3 px-1 border-b-2 border-transparent text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center space-x-2 transition-colors cursor-pointer" id="nav-tab-ingestion">
+<i class="w-4 h-4" data-lucide="file-up"></i>
+<span>Data & Sources</span>
+<span class="ml-1 px-1.5 py-0.5 text-[10px] font-bold bg-amber-50 text-amber-700 rounded-full border border-amber-200" id="badge-ingestion-count">Awaiting Upload</span>
+</button>
+<button class="hub-tab py-3 px-1 border-b-2 border-transparent text-xs font-semibold text-slate-600 flex items-center gap-2" id="nav-tab-payments" hidden><i class="w-4 h-4" data-lucide="clipboard-check"></i>Payment Review</button>
+<button class="hub-tab py-3 px-1 border-b-2 border-transparent text-xs font-semibold text-slate-600 flex items-center gap-2" id="nav-tab-integrations"><i class="w-4 h-4" data-lucide="plug"></i>Integrations</button><button class="hub-tab py-3 px-1 border-b-2 border-transparent text-xs font-semibold text-slate-600 flex items-center gap-2" id="nav-tab-usage"><i class="w-4 h-4" data-lucide="chart-no-axes-combined"></i>Token Usage</button><button class="hub-tab py-3 px-1 border-b-2 border-transparent text-xs font-semibold text-slate-600 flex items-center gap-2" id="nav-tab-audit"><i class="w-4 h-4" data-lucide="shield-check"></i>Audit Trail</button></div>
+</header>
+<main class="mx-auto max-w-[1536px] p-4 sm:p-6 space-y-6"><div class="panel border-l-4 border-brand-red" hidden="" id="notice" role="status"></div>
+<section class="tab-view space-y-6" id="tab-dashboard">
+<div class="flex justify-between gap-4 items-start"><div><p class="eyebrow">FINANCIAL OPERATIONS</p><h1 class="text-xl font-extrabold">Receivables Dashboard</h1><p class="muted mt-1">Collections performance, AR metrics, and account status overview.</p></div><button class="secondary" id="refresh-workspace">Refresh</button></div>
+<section class="panel treasury-decision" id="treasury-decision" hidden>
+  <div class="treasury-intro">
+    <div>
+      <h2>Can we pay the vendor bill on day 3?</h2>
+      <p>Compare the expected collection with a late receipt before making a payment decision.</p>
+    </div>
+    <form id="treasury-form">
+      <label for="treasury-delay">Receipt delay</label>
+      <div class="flex flex-wrap gap-2 items-center">
+        <input id="treasury-delay" type="number" min="1" max="7" value="3" required>
+        <span>days</span>
+        <button class="primary" type="submit">Run treasury agent</button>
+      </div>
+    </form>
+  </div>
+  <p id="treasury-status" role="status" class="text-sm"></p>
+  <div id="treasury-results" hidden>
+    <div class="treasury-metrics" id="treasury-metrics"></div>
+    <div class="treasury-brief"><h3>Agent briefing</h3><p id="treasury-answer"></p></div>
+    <div class="treasury-details">
+      <details><summary>Cash projection by day</summary><div class="overflow-x-auto" id="treasury-forecast"></div></details>
+      <details><summary>Evidence and agent tool calls</summary><div id="treasury-evidence"></div></details>
+    </div>
+  </div>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="kpi-grid">
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-card hover:border-slate-300 transition-all relative overflow-hidden group">
+<div class="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+<span>Total Outstanding AR</span>
+<div class="p-2 bg-slate-50 group-hover:bg-red-50 rounded-lg border border-slate-200 group-hover:border-red-200 text-slate-600 group-hover:text-brand-red transition-colors">
+<i class="w-4 h-4" data-lucide="layers"></i>
+</div>
+</div>
+<div class="text-2xl 2xl:text-3xl font-black text-slate-900 tracking-tight" id="kpi-total-ar">0</div>
+<div class="mt-2.5 flex items-center justify-between text-xs pt-2 border-t border-slate-100">
+<span class="text-rose-600 font-semibold flex items-center">
+<i class="w-3.5 h-3.5 mr-1" data-lucide="alert-circle"></i>
+<span id="kpi-overdue-count">No overdue accounts</span>
+</span>
+<span class="text-[11px] font-medium text-slate-400">Live Ledger</span>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-card hover:border-slate-300 transition-all relative overflow-hidden group">
+<div class="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+<span>Unallocated Bank Deposits</span>
+<div class="p-2 bg-amber-50 rounded-lg border border-amber-200 text-amber-600 transition-colors">
+<i class="w-4 h-4" data-lucide="wallet"></i>
+</div>
+</div>
+<div class="text-2xl 2xl:text-3xl font-black text-slate-900 tracking-tight" id="kpi-bank-unallocated">0</div>
+<div class="mt-2.5 flex items-center justify-between text-xs pt-2 border-t border-slate-100">
+<span class="text-amber-700 font-semibold flex items-center">
+<i class="w-3.5 h-3.5 mr-1" data-lucide="clock"></i>
+<span id="kpi-bank-deposits-count">No suspense receipts</span>
+</span>
+<span class="text-[11px] font-semibold text-slate-400" id="kpi-bank-deposits-ready">0 ready</span>
+</div>
+</div><div class="bg-white p-5 rounded-xl border border-slate-200 shadow-card hover:border-slate-300 transition-all relative overflow-hidden group">
+<div class="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+<span>Confirmed Cash Recovered</span>
+<div class="p-2 bg-emerald-50 rounded-lg border border-emerald-200 text-emerald-600 transition-colors">
+<i class="w-4 h-4" data-lucide="check-circle-2"></i>
+</div>
+</div>
+<div class="text-2xl 2xl:text-3xl font-black text-emerald-600 tracking-tight" id="kpi-cash-recovered">0</div>
+<div class="mt-2.5 flex items-center justify-between text-xs pt-2 border-t border-slate-100">
+<span class="text-slate-600 font-semibold flex items-center">
+<i class="w-3.5 h-3.5 mr-1 text-slate-400" data-lucide="file-check"></i>
+<span id="kpi-settled-invoices-count">0 invoices settled</span>
+</span>
+<span class="text-[11px] font-medium text-slate-400">Confirmed ERP postings</span>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-card hover:border-slate-300 transition-all relative overflow-hidden group">
+<div class="flex items-center justify-between text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+<span>Days Sales Outstanding (DSO)</span>
+<div class="p-2 bg-blue-50 rounded-lg border border-blue-200 text-blue-600 transition-colors">
+<i class="w-4 h-4" data-lucide="trending-down"></i>
+</div>
+</div>
+<div class="text-2xl 2xl:text-3xl font-black text-slate-900 tracking-tight" id="kpi-dso-val">Awaiting data</div>
+<div class="mt-2.5 flex items-center justify-between text-xs pt-2 border-t border-slate-100">
+<span class="text-slate-500 font-semibold flex items-center">
+<i class="w-3.5 h-3.5 mr-1" data-lucide="clock"></i>
+<span id="kpi-dso-velocity">Credit sales required</span>
+</span>
+<span class="text-[11px] font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded">Period credit sales</span>
+</div>
+</div>
+</div>
+<div aria-label="Executive dashboard views" class="executive-switch" role="group"><button aria-pressed="true" class="active" data-executive-view="aging" type="button"><i data-lucide="bar-chart-3"></i>12-Month Overdue Reduction &amp; Aging Maturity Sequence</button><button aria-pressed="false" data-executive-view="dso" type="button"><i data-lucide="line-chart"></i>DSO Reduction Trajectory &amp; MoM Collections Radar</button></div>
+<section class="panel" id="executive-aging"><div class="section-heading"><div><h2><i class="text-brand-red" data-lucide="calendar-range"></i>&gt;90 Days Overdue Historical Reduction Trend</h2><p class="muted mt-1">12-month sequence · selected currency</p></div><span class="badge">Historical snapshots required</span></div><div class="history-empty"><i data-lucide="chart-no-axes-combined"></i><strong>Awaiting Historical Feeds</strong><p>Dated monthly AR snapshots are needed to plot overdue reduction.</p><p class="muted">Current overdue balances are available in AR Aging Distribution below.</p></div></section>
+<section class="space-y-5" hidden="" id="executive-dso"><div class="dso-summary"><div><p class="eyebrow">CASH CONVERSION</p><h2>DSO Reduction Trajectory</h2><p>DSO = (Ending AR / Period Credit Sales) × Days in Period</p></div><strong>Awaiting credit-sales data</strong></div><div class="grid lg:grid-cols-2 gap-5"><section class="panel"><h2>7-Month DSO Reduction Trajectory</h2><div class="history-empty"><i data-lucide="trending-down"></i><strong>No DSO observations yet</strong><p>Requires matching period-end AR and credit-sales figures.</p></div></section><section class="panel"><h2>MoM Total AR vs. Actual Collections</h2><div class="history-empty"><i data-lucide="chart-column"></i><strong>Awaiting monthly collection history</strong><p>Requires dated AR snapshots and confirmed payment records.</p></div></section></div></section>
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-5"><section class="panel"><div class="section-heading"><h2><i data-lucide="pie-chart"></i>AR Aging Distribution</h2><button class="text-link" data-show-ledger="" type="button">View ledger</button></div><div class="space-y-3 mt-5" id="aging-chart"></div><p class="muted mt-4">Select an aging bucket to review its invoices.</p></section><section class="panel"><div class="section-heading"><h2><i data-lucide="user-check"></i>Sales Owner Portfolio Status</h2></div><div class="mt-4 space-y-3" id="sales-portfolio-list"></div></section><section class="panel"><div class="section-heading"><h2><i data-lucide="disc"></i>Dispute &amp; Remittance Categorization</h2></div><div class="mt-5" id="dispute-breakdown"></div></section></div>
+<div class="grid lg:grid-cols-3 gap-5"><section class="panel lg:col-span-2 briefing-panel"><div class="section-heading"><h2><i data-lucide="sparkles"></i>Agent executive briefing</h2><span class="badge">At run completion</span></div><p class="text-sm mt-4 whitespace-pre-wrap" id="executive-briefing">Run the reconciliation agent to generate a briefing grounded in validated results.</p></section><section class="panel"><h2>Controller review desk</h2><div class="mt-4" id="review-metrics"></div><p class="muted mt-4">Approvals are separate from confirmed ERP postings.</p><div class="mt-3" id="collection-holds"></div></section></div></section>
+<section class="tab-view space-y-5" id="tab-payments" hidden>
+  <div class="payment-heading">
+    <div>
+      <p class="eyebrow">FINPILOT AI</p>
+      <h1 class="text-2xl font-extrabold">Intelligent Supplier Payment Decisions</h1>
+      <p class="muted">Review verified terms and cash evidence before recording a payment decision.</p>
+    </div>
+    <button type="button" class="primary" id="payment-create">New synthetic case</button>
+  </div>
+  <div class="payment-layout">
+    <aside class="panel payment-queue">
+      <h2>Review queue</h2>
+      <div id="payment-list"></div>
+    </aside>
+    <div class="space-y-4" id="payment-workspace">
+      <p class="muted" id="payment-empty">Open an existing case or start a new synthetic case.</p>
+      <div id="payment-workspace-feedback"><p id="payment-status" role="status"></p></div>
+      <div id="payment-case" hidden>
+        <section class="payment-summary" aria-labelledby="payment-recommendation">
+          <div class="payment-heading"><h2 id="payment-recommendation"></h2><span id="payment-receipt-status"></span></div>
+          <p id="payment-summary-reason"></p>
+          <p id="payment-explanation"></p>
+          <div id="payment-calculation"></div>
+        </section>
+        <div class="payment-evidence-grid">
+          <section class="panel">
+            <h2>Supplier documents</h2>
+            <p class="muted">Upload a text-based PDF or TXT, or use the bundled synthetic files.</p>
+            <form id="payment-documents" class="space-y-3">
+              <label>Agreement <input type="file" name="agreement" accept=".pdf,.txt" aria-describedby="payment-agreement-status"></label>
+              <p class="payment-file-status" id="payment-agreement-status"></p>
+              <div class="payment-downloads" id="payment-agreement-download"></div>
+              <label>Invoice <input type="file" name="invoice" accept=".pdf,.txt" aria-describedby="payment-invoice-status"></label>
+              <p class="payment-file-status" id="payment-invoice-status"></p>
+              <div class="payment-downloads" id="payment-invoice-download"></div>
+              <div class="payment-actions">
+                <button class="secondary" id="payment-upload" type="submit">Upload documents</button>
+                <button class="secondary" id="payment-demo-documents" type="button">Use sample documents</button>
+                <button class="primary" id="payment-extract" type="button">Extract contractual terms</button>
+              </div>
+            </form>
+            <div class="payment-downloads">
+              <a href="/assets/payment-demo/supplier-agreement.pdf?v=ee0da619e9da" download>Sample agreement PDF</a>
+              <a href="/assets/payment-demo/supplier-invoice.pdf?v=e1c63805d422" download>Sample invoice PDF</a>
+            </div>
+            <div id="payment-document-feedback"></div>
+            <p class="payment-next-step" id="payment-document-next"></p>
+            <div id="payment-citations"></div>
+            <div class="payment-downloads" id="payment-terms-download"></div>
+            <button class="secondary" id="payment-verify" type="button" hidden>Verify extracted terms</button>
+          </section>
+          <section class="panel">
+            <h2>Cash evidence and analysis</h2>
+            <p id="payment-source" class="muted"></p>
+            <form class="space-y-3" id="payment-bank-document">
+              <label>Bank receipt CSV <input type="file" name="receipt" accept=".csv"></label>
+              <div class="payment-actions">
+                <button class="secondary" id="payment-import" type="submit">Import receipt</button>
+                <button class="secondary" id="payment-demo-receipt" type="button">Import sample confirmation</button>
+              </div>
+            </form>
+            <button class="primary" id="payment-analyze" type="button">Run payment analysis</button>
+            <div id="payment-analysis-feedback"></div>
+            <p class="payment-next-step" id="payment-analysis-next"></p>
+            <div class="payment-downloads" id="payment-analysis-download"></div>
+          </section>
+        </div>
+        <section class="panel">
+          <h2>Controller decision</h2>
+          <form class="space-y-3" id="payment-decision-form">
+            <label for="payment-reason">Decision reason</label>
+            <textarea id="payment-reason" rows="2" minlength="5" maxlength="1000" required></textarea>
+            <div class="payment-actions">
+              <button type="submit" value="hold" class="secondary" id="payment-hold">Record hold</button>
+              <button type="submit" value="approve" class="primary" id="payment-approve">Record approval</button>
+            </div>
+          </form>
+          <div id="payment-decision-feedback"></div>
+          <p class="payment-next-step" id="payment-decision-next"></p>
+          <div id="payment-decisions"></div>
+        </section>
+        <section class="panel">
+          <div class="payment-heading"><h2>Agent activity</h2><a class="secondary" id="payment-export">Export evidence JSON</a></div>
+          <div id="payment-trace"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="tab-view space-y-5" hidden="" id="tab-ledger"><div><p class="eyebrow">SHARED SOURCE OF RECORD</p><h1 class="text-xl font-extrabold">Invoices & Accounts</h1><p class="muted mt-2" id="ledger-aging-asof"></p></div><div class="panel"><div class="flex gap-3 mb-4"><input class="grow" id="ledger-search" placeholder="Search customer, invoice or owner" type="search"/><button class="secondary" id="export-ledger">Export CSV</button></div><div class="flex flex-wrap gap-3 mb-4 ledger-filters"><label>Aging bucket<select id="ledger-aging"><option value="all">All aging buckets</option><option value="current">Not due</option><option value="1">1–30 days</option><option value="31">31–60 days</option><option value="61">61–90 days</option><option value="91">90+ days</option></select></label><label>Sales owner<select id="ledger-owner"><option value="">All owners</option></select></label><button class="secondary self-end" id="clear-ledger-filters" type="button">Clear filters</button></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Customer ID</th><th>Account manager</th><th>Invoice</th><th>Due date</th><th>Overdue</th><th>Open amount</th><th>Status</th><th>Customer 360</th></tr></thead><tbody id="ledger-body"></tbody></table></div></div></section>
+<section class="tab-view space-y-5" hidden="" id="tab-warroom"><div class="flex flex-wrap gap-4 justify-between"><div><p class="eyebrow">COLLECTIONS MANAGEMENT</p><h1 class="text-xl font-extrabold">Collections Team</h1><p class="muted mt-2">Customer accounts, remittances, collection holds, and proposals.</p></div><select aria-label="Choose a customer" id="customer-select"></select></div><div class="panel" id="customer-snapshot"></div><div class="grid xl:grid-cols-3 gap-5"><div class="panel xl:col-span-2"><h2>Customer invoices</h2><div class="table-wrap mt-4" id="customer-invoices"></div><h2 class="mt-7">Payment proposals &amp; holds</h2><div class="mt-4 space-y-3" id="customer-proposals"></div></div><div><section class="panel briefing-panel mb-5"><h2><i data-lucide="sparkles"></i>Executive Account Briefing</h2><p class="mt-4 text-sm" id="customer-briefing"></p><button class="secondary mt-6" id="customer-ai-summary">Ask AI about this customer</button></section><div class="panel"><h2>Shared Mailbox &amp; Remittance Evidence</h2><p class="muted mt-2">Evidence from ingested messages.</p><div class="mt-4 space-y-4" id="customer-evidence"></div></div></div></div></section>
+<section class="tab-view space-y-5" hidden="" id="tab-ingestion"><div class="flex flex-wrap gap-4 justify-between"><div><p class="eyebrow">DATA MANAGEMENT</p><h1 class="text-xl font-extrabold">Data & Sources</h1><p class="muted mt-2">Import invoices, bank deposits, and customer communications for processing.</p></div><button class="secondary" form="netsuite-filter-form" id="import-netsuite" type="submit">Import filtered invoices</button></div><section class="panel"><details class="netsuite-filters" id="netsuite-filters"><summary class="netsuite-filter-toggle"><h2>NetSuite invoice filters</h2><span class="netsuite-filter-actions"><span class="badge">Read-only source</span><span class="filter-toggle-label"><span class="filter-show">Show filters</span><span class="filter-hide">Hide filters</span><span class="filter-chevron" aria-hidden="true">⌄</span></span></span></summary><p class="muted mt-2">Open invoices only. Filter before importing into this workspace. Date range applies to invoice due dates.</p><form class="mt-4" id="netsuite-filter-form"><div class="form-grid"><label>Customer name contains<input maxlength="200" name="customer" placeholder="e.g. Orion"/></label><label>Customer ID (exact)<input maxlength="120" name="customer_id"/></label><label>Invoice number contains<input maxlength="120" name="invoice_number" placeholder="e.g. INV-000003"/></label><label>Due date from<input name="due_from" type="date"/></label><label>Due date to<input name="due_to" type="date"/></label><label>Currency<input maxlength="3" name="currency" pattern="[A-Za-z]{3}" placeholder="All currencies, or USD / INR"/></label><label>Minimum open balance<input min="0" name="min_amount" placeholder="Select currency first" step="0.01" type="number"/></label><label>Maximum open balance<input min="0" name="max_amount" placeholder="Select currency first" step="0.01" type="number"/></label><label>Aging / overdue<select name="aging"><option value="all">All open invoices</option><option value="not_due">Not due (includes today)</option><option value="overdue">Overdue only</option><option value="1_30">1–30 days overdue</option><option value="31_60">31–60 days overdue</option><option value="61_90">61–90 days overdue</option><option value="90_plus">90+ days overdue</option></select></label><label>Maximum invoices<input max="200" min="1" name="limit" required="" type="number" value="200"/></label></div><div class="flex flex-wrap gap-3 mt-5"><button class="secondary" id="preview-netsuite" type="button">Preview matching invoices</button><button class="secondary" type="reset">Reset filters</button></div><p class="muted mt-3">Customer and invoice searches ignore letter case. Amount filters require a currency. QuickStart reads available pages before the Hub applies these filters.</p></form></details><p class="muted mt-4" id="netsuite-filter-summary" role="status">Preview to see matching invoices without importing them.</p><div class="table-wrap mt-4" id="netsuite-preview"></div></section><div class="grid lg:grid-cols-3 gap-5"><section class="panel"><p class="eyebrow">1. NetSuite AR aging</p><label class="file-zone mt-4">Choose JSON, CSV, TXT or XLSX<input accept=".json,.csv,.txt,.eml,.xlsx" data-feed="ar" id="file-ar" type="file"/></label><button class="secondary mt-4" id="stage-saved-invoices" type="button">Stage saved open invoices</button><p class="muted mt-2">Saved ledger records are separate from staged feeds. Stage the invoices you want to reconcile after a page reload.</p><label class="block mt-4 text-xs font-bold" for="feed-ar">Staged netsuite ar aging</label><textarea aria-describedby="feed-status-ar feed-error-ar" class="mt-2 w-full font-mono text-xs" id="feed-ar" placeholder="Paste invoice JSON or CSV" rows="8"></textarea><p class="error" hidden="" id="feed-error-ar" role="alert"></p><p class="muted mt-3" id="feed-status-ar">No feed staged</p></section><section class="panel"><p class="eyebrow">2. Bank credit receipts</p><label class="file-zone mt-4">Choose JSON, CSV, TXT or XLSX<input accept=".json,.csv,.txt,.eml,.xlsx" data-feed="bank" id="file-bank" type="file"/></label><label class="block mt-4 text-xs font-bold" for="feed-bank">Staged bank credit receipts</label><textarea aria-describedby="feed-status-bank feed-error-bank" class="mt-2 w-full font-mono text-xs" id="feed-bank" placeholder="Paste bank JSON or CSV" rows="8"></textarea><p class="error" hidden="" id="feed-error-bank" role="alert"></p><p class="muted mt-3" id="feed-status-bank">No feed staged</p></section><section class="panel"><p class="eyebrow">3. Customer mailbox</p><label class="file-zone mt-4">Choose JSON, CSV, TXT or XLSX<input accept=".json,.csv,.txt,.eml,.xlsx" data-feed="mail" id="file-mail" type="file"/></label><label class="block mt-4 text-xs font-bold" for="feed-mail">Staged customer mailbox</label><textarea class="mt-2 w-full font-mono text-xs" id="feed-mail" placeholder="Paste messages or email text" rows="8"></textarea><p class="muted mt-3" id="feed-status-mail">No feed staged</p></section></div><div class="flex flex-wrap items-center gap-3"><button class="primary" id="run-agent">Run AI Reconciliation Agent</button><button class="secondary" id="load-sample">Load sample data</button><button class="secondary" id="clear-staging">Clear staged feeds</button><span class="muted">Financial records are created only after controller approval.</span></div><div class="panel"><div class="flex justify-between gap-4"><h2>Agent activity</h2><span class="badge" id="agent-state">Not started</span></div><p class="muted mt-3" id="agent-usage"></p><ol class="mt-4 space-y-3" id="agent-steps"></ol></div><div class="panel"><div class="flex flex-wrap justify-between gap-4"><h2>Controller Review &amp; Approval Gate</h2><div class="flex gap-3"><button class="secondary" id="approve-selected">Approve selection</button><button class="primary" id="post-selected">Approve &amp; post to NetSuite</button></div></div><p class="muted mt-3" id="posting-note">Financial posting is disabled until an ERP posting integration is configured and validated.</p><div class="table-wrap mt-4" id="approval-table"></div></div></section>
+<section class="tab-view space-y-5" hidden="" id="tab-integrations"><div><p class="eyebrow">ADMINISTRATION</p><h1 class="text-xl font-extrabold">Integration Settings</h1><p class="muted mt-2">Credentials are stored in Azure Key Vault. Saved keys are never returned to this browser.</p></div><form class="panel" id="integration-form"><p class="muted mt-4">Credential changes are managed in Azure Key Vault by the deployment owner. Endpoint and model settings can be edited here.</p><h2>Azure AI Foundry</h2><div class="form-grid mt-4"><label>OpenAI v1 endpoint<input name="AZURE_OPENAI_ENDPOINT" placeholder="https://resource.services.ai.azure.com/openai/v1" type="url"/></label><label>Deployment name<input name="AZURE_OPENAI_DEPLOYMENT"/></label><label>API key<input autocomplete="new-password" name="AZURE_OPENAI_API_KEY" placeholder="Leave empty to keep the saved key" type="password"/></label></div><h2 class="mt-7">NetSuite read integration</h2><div class="form-grid mt-4"><label>QuickStart token (read-only adapter)<input autocomplete="new-password" name="NETSUITE_MCP_TOKEN" placeholder="Leave empty to keep the saved token" type="password"/></label><label>REST account ID<input name="NETSUITE_ACCOUNT_ID"/></label><label>Environment<select name="NETSUITE_ENVIRONMENT"><option>sandbox</option><option>production</option></select></label><label>Consumer key<input autocomplete="new-password" name="NETSUITE_CONSUMER_KEY" type="password"/></label><label>Consumer secret<input autocomplete="new-password" name="NETSUITE_CONSUMER_SECRET" type="password"/></label><label>Token ID<input autocomplete="new-password" name="NETSUITE_TOKEN_ID" type="password"/></label><label>Token secret<input autocomplete="new-password" name="NETSUITE_TOKEN_SECRET" type="password"/></label></div><h2 class="mt-7">Optional usage estimates</h2><p class="muted mt-2">Enter your contracted USD price per million tokens. Without prices the app shows token counts only.</p><div class="form-grid mt-4"><label>Input USD / million<input min="0" name="INPUT_PRICE_PER_MILLION" step="any" type="number"/></label><label>Output USD / million<input min="0" name="OUTPUT_PRICE_PER_MILLION" step="any" type="number"/></label></div><div class="flex gap-3 mt-6"><button class="primary" type="submit">Save integrations</button><button class="secondary" id="test-integrations" type="button">Test live connections</button></div><p class="muted mt-4" id="integration-status"></p></form><div class="panel"><h2>Team access</h2><p class="muted mt-2">Create individual accounts and assign server-enforced roles.</p><form class="form-grid mt-4" id="user-form"><label>Username<input name="id" required=""/></label><label>Display name<input name="name" required=""/></label><label>Email<input name="email" required="" type="email"/></label><label>Role<select name="role"><option value="collections">Collections</option><option value="controller">Controller</option><option value="sales_am">Sales AM</option><option value="view">View</option><option value="admin">Administrator</option></select></label><label>Temporary password<input autocomplete="new-password" minlength="16" name="password" required="" type="password"/></label><button class="secondary self-end">Create account</button></form><div class="table-wrap mt-5" id="team-table"></div></div></section>
+<section class="tab-view space-y-5" hidden="" id="tab-usage"><div><p class="eyebrow">ACTUAL PROVIDER USAGE</p><h1 class="text-xl font-extrabold">Token Usage</h1><p class="muted mt-2">Azure-reported input, output and cached tokens for your account. Failed calls with unavailable usage are identified separately.</p></div><div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4" id="usage-kpis"></div><div class="panel"><p class="muted" id="usage-cost"></p><div class="table-wrap mt-5" id="usage-history"></div></div><form class="panel" id="password-form"><h2>Change password</h2><div class="form-grid mt-4"><label>Current password<input autocomplete="current-password" name="current_password" required="" type="password"/></label><label>New password (16+ characters)<input autocomplete="new-password" minlength="16" name="new_password" required="" type="password"/></label></div><button class="secondary mt-5">Change password &amp; sign out</button></form></section>
+<section class="tab-view space-y-5" hidden="" id="tab-audit"><div><p class="eyebrow">GOVERNANCE</p><h1 class="text-xl font-extrabold">Audit Trail</h1><p class="muted mt-2">Authenticated identities, integration changes, tool activity, approvals and confirmed posting outcomes.</p></div><div class="panel table-wrap" id="audit-table"></div></section>
+</main><button class="primary fixed bottom-5 right-6 shadow-xl" id="copilot-toggle"><i class="w-4 h-4 inline" data-lucide="bot"></i> Cash Recovery Copilot</button><aside class="copilot-panel panel" hidden="" id="copilot-panel"><div class="copilot-panel-heading"><h2>Workspace Copilot</h2><div class="copilot-panel-actions"><button type="button" class="secondary" id="copilot-maximize" aria-controls="copilot-panel">Maximize</button><button type="button" aria-label="Close Copilot" class="secondary" id="copilot-close">Close</button></div></div><p class="muted mt-2">Uses read-only tools to inspect the records visible to your role.</p><div aria-live="polite" class="chat-messages mt-4" id="copilot-messages" role="log"></div><form class="flex gap-2 mt-3" id="copilot-form"><input aria-label="Ask the workspace Copilot" class="grow min-w-0" id="copilot-input" maxlength="3000" placeholder="Ask about balances or proposals" required=""/><button class="primary">Ask AI</button></form></aside></div></body></html>

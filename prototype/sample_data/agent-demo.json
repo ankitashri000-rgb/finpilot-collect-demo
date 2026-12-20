@@ -1,0 +1,100 @@
+{
+  "invoices": [
+    {
+      "invoice_number": "DEMO-INV-1001",
+      "customer_id": "DEMO-C01",
+      "customer_name": "Demo Kaveri Agro",
+      "amount_inr": "120000",
+      "due_date": "2026-10-15",
+      "account_manager": "Rajesh Verma",
+      "currency": "INR"
+    },
+    {
+      "invoice_number": "DEMO-INV-1002",
+      "customer_id": "DEMO-C01",
+      "customer_name": "Demo Kaveri Agro",
+      "amount_inr": "80000",
+      "due_date": "2026-10-15",
+      "account_manager": "Rajesh Verma",
+      "currency": "INR"
+    },
+    {
+      "invoice_number": "DEMO-INV-2001",
+      "customer_id": "DEMO-C02",
+      "customer_name": "Demo Orion Technologies",
+      "amount_inr": "100000",
+      "due_date": "2026-10-15",
+      "account_manager": "Finance Team",
+      "currency": "INR",
+      "tds_rate": "0.02",
+      "tds_section": "Customer-provided demo withholding policy; controller verification required"
+    },
+    {
+      "invoice_number": "DEMO-INV-3001",
+      "customer_id": "DEMO-C03",
+      "customer_name": "Demo Lotus Industries",
+      "amount_inr": "75000",
+      "due_date": "2026-10-15",
+      "account_manager": "Finance Team",
+      "currency": "INR"
+    }
+  ],
+  "bank_credits": [
+    {
+      "transaction_id": "DEMO-BANK-1",
+      "credit_date": "2026-11-25",
+      "amount_inr": "200000",
+      "raw_narration": "Demo Kaveri Agro",
+      "currency": "INR",
+      "customer_id": "DEMO-C01",
+      "utr_reference": "DEMO-UTR-1"
+    },
+    {
+      "transaction_id": "DEMO-BANK-2",
+      "credit_date": "2026-11-25",
+      "amount_inr": "98000",
+      "raw_narration": "Demo Orion Technologies",
+      "currency": "INR",
+      "customer_id": "DEMO-C02",
+      "utr_reference": "DEMO-UTR-2"
+    },
+    {
+      "transaction_id": "DEMO-BANK-3",
+      "credit_date": "2026-11-25",
+      "amount_inr": "75000",
+      "raw_narration": "Demo Lotus Industries",
+      "currency": "INR",
+      "customer_id": "DEMO-C03",
+      "utr_reference": "DEMO-UTR-3"
+    },
+    {
+      "transaction_id": "DEMO-BANK-4",
+      "credit_date": "2026-11-25",
+      "amount_inr": "45000",
+      "raw_narration": "Unidentified corporate receipt",
+      "currency": "INR",
+      "customer_id": null,
+      "utr_reference": "DEMO-UTR-4"
+    }
+  ],
+  "messages": [
+    {
+      "messageId": "MAIL-DEMO-1",
+      "sender_email": "finance@example.com",
+      "received_at": "2026-11-25T04:30:00Z",
+      "body": "Demo Kaveri Agro paid INR 200000 for DEMO-INV-1001 and DEMO-INV-1002. UTR DEMO-UTR-1."
+    },
+    {
+      "messageId": "MAIL-DEMO-2",
+      "sender_email": "finance@example.com",
+      "received_at": "2026-11-25T04:30:00Z",
+      "body": "Demo Orion Technologies paid INR 98000 against DEMO-INV-2001, with INR 2000 withheld under the verified invoice tax policy. UTR DEMO-UTR-2."
+    },
+    {
+      "messageId": "MAIL-DEMO-3",
+      "sender_email": "finance@example.com",
+      "received_at": "2026-11-25T04:30:00Z",
+      "body": "Demo Lotus Industries disputes DEMO-INV-3001: duplicate purchase order. Hold collections pending review. UTR DEMO-UTR-3."
+    }
+  ]
+}

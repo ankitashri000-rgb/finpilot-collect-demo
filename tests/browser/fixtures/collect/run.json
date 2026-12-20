@@ -1,0 +1,234 @@
+{
+  "run_id": "COLLECT-4b8e0c2d9f61",
+  "job_id": "COLLECT-JOB-7d1e2f",
+  "created_at": "2026-11-30T03:31:07Z",
+  "today": "2026-11-30",
+  "today_display": "Monday, 30 November 2026",
+  "tiles": {
+    "cash_matched": "298000.00",
+    "cash_matched_display": "₹2,98,000.00",
+    "invoices_cleared": 3,
+    "payments_applied": 2,
+    "chases_stopped": 6,
+    "follow_ups": 4,
+    "needs_person": 4,
+    "emails_read": 9,
+    "overdue_invoices": 11
+  },
+  "briefing": "Overnight, ₹2,98,000.00 was matched to 3 invoices: Kaveri Agro paid both invoices in one transfer, and Orion Technologies paid after a 2% TDS deduction. Six chases are stopped because the customer has paid, promised a date, disputed the invoice or says it has paid. Four follow-ups are ready for approval, led by Meghna Pharma, whose two invoices are more than 60 days overdue. A ₹45,000.00 receipt with no customer reference needs the controller, and an email asking to change bank details was flagged and ignored.",
+  "briefing_source": "agent",
+  "receipt": {
+    "model": "gpt-6.2-sol",
+    "calls": 4,
+    "input_tokens": 41000,
+    "cached_tokens": 20000,
+    "output_tokens": 5200,
+    "total_tokens": 46200,
+    "cost_usd": "0.0960",
+    "elapsed_seconds": 47.2,
+    "minutes_saved": 75,
+    "value_breakdown": [
+      {"label": "Payments applied", "count": 2, "minutes_each": 4},
+      {"label": "Follow-ups drafted", "count": 4, "minutes_each": 10},
+      {"label": "Emails read", "count": 9, "minutes_each": 3}
+    ]
+  },
+  "customers": [
+    {
+      "customer_id": "DEMO-C05", "customer_name": "Meghna Pharma", "account_manager": "Rajesh Verma", "contact_name": "Sunita Ghosh", "contact_email": "ap@meghna-pharma.example",
+      "step": "escalate", "step_label": "Escalate", "severity": "high",
+      "reason": "2 invoices are more than 60 days overdue and there is no reply on file.",
+      "open_amount": "350000.00", "open_amount_display": "₹3,50,000.00",
+      "invoices": [
+        {"invoice_number": "DEMO-INV-5001", "amount": "240000.00", "amount_display": "₹2,40,000.00", "due_date": "2026-09-16", "days_overdue": 75, "step": "escalate", "step_label": "Escalate", "note": "75 days overdue"},
+        {"invoice_number": "DEMO-INV-5002", "amount": "110000.00", "amount_display": "₹1,10,000.00", "due_date": "2026-09-29", "days_overdue": 62, "step": "escalate", "step_label": "Escalate", "note": "62 days overdue"}
+      ],
+      "evidence": [],
+      "draft": {
+        "draft_id": "DRAFT-5c0e1a7b9d21", "customer_id": "DEMO-C05", "state": "proposed", "source": "agent", "edited": false,
+        "to": "ap@meghna-pharma.example", "to_name": "Sunita Ghosh", "from_name": "Rajesh Verma",
+        "subject": "Overdue invoices DEMO-INV-5001 and DEMO-INV-5002 (₹3,50,000.00)",
+        "body": "Dear Sunita,\n\nI am following up on two invoices that are now well past their due dates:\n\n- DEMO-INV-5001 for ₹2,40,000.00, due on 16 September 2026 (75 days overdue)\n- DEMO-INV-5002 for ₹1,10,000.00, due on 29 September 2026 (62 days overdue)\n\nThe total outstanding is ₹3,50,000.00. We have not received a reply to our earlier reminders, so I am raising this with you directly. Could you confirm a payment date this week, or let me know if anything is holding the payment back?\n\nI am happy to set up a short call if that helps.\n\nRegards,\nRajesh Verma",
+        "allowed_invoices": ["DEMO-INV-5001", "DEMO-INV-5002"],
+        "checks": ["Mentions only open invoices", "Amounts match the ledger", "No discounts, waivers or legal threats", "Signed by Rajesh Verma"],
+        "decided_by": null, "decided_at": null, "note": null, "outlook_url": null, "mailto_url": null
+      }
+    },
+    {
+      "customer_id": "DEMO-C07", "customer_name": "Coastal Foods", "account_manager": "Rajesh Verma", "contact_name": "Fatima Sheikh", "contact_email": "accounts@coastal-foods.example",
+      "step": "firm_reminder", "step_label": "Firm reminder", "severity": "high",
+      "reason": "Fatima Sheikh promised to clear DEMO-INV-7001 by 28 November 2026. That date has passed and no payment has arrived.",
+      "open_amount": "90000.00", "open_amount_display": "₹90,000.00",
+      "invoices": [
+        {"invoice_number": "DEMO-INV-7001", "amount": "90000.00", "amount_display": "₹90,000.00", "due_date": "2026-10-26", "days_overdue": 35, "step": "firm_reminder", "step_label": "Firm reminder", "note": "Promise broken (28 November 2026)"}
+      ],
+      "evidence": [
+        {"source_id": "MAIL-DEMO-5", "signal_type": "promise_to_pay", "quote": "We will clear DEMO-INV-7001 by 28 November 2026.", "received_at": "2026-11-21T11:30:00Z", "sender": "accounts@coastal-foods.example"}
+      ],
+      "draft": {
+        "draft_id": "DRAFT-7f3b2c8e4a10", "customer_id": "DEMO-C07", "state": "proposed", "source": "agent", "edited": false,
+        "to": "accounts@coastal-foods.example", "to_name": "Fatima Sheikh", "from_name": "Rajesh Verma",
+        "subject": "DEMO-INV-7001: promised payment not received",
+        "body": "Dear Fatima,\n\nThank you for confirming that DEMO-INV-7001 would be cleared by 28 November 2026. We have not yet received the payment of ₹90,000.00, and the invoice is now 35 days past its due date of 26 October 2026.\n\nPlease arrange the payment as soon as possible and share the UTR once it is done. If something has changed on your side, let me know today so we can agree a new date.\n\nRegards,\nRajesh Verma",
+        "allowed_invoices": ["DEMO-INV-7001"],
+        "checks": ["Mentions only open invoices", "Amounts match the ledger", "No discounts, waivers or legal threats", "Signed by Rajesh Verma"],
+        "decided_by": null, "decided_at": null, "note": null, "outlook_url": null, "mailto_url": null
+      }
+    },
+    {
+      "customer_id": "DEMO-C08", "customer_name": "Zenith Software", "account_manager": "Priya Nair", "contact_name": "Rohan Kapoor", "contact_email": "ap@zenith-software.example",
+      "step": "reply_with_copy", "step_label": "Send invoice copy", "severity": "medium",
+      "reason": "Rohan Kapoor cannot find DEMO-INV-8001 and asked for a copy with the purchase order reference.",
+      "open_amount": "55000.00", "open_amount_display": "₹55,000.00",
+      "invoices": [
+        {"invoice_number": "DEMO-INV-8001", "amount": "55000.00", "amount_display": "₹55,000.00", "due_date": "2026-11-22", "days_overdue": 8, "step": "reply_with_copy", "step_label": "Send invoice copy", "note": "Copy requested"}
+      ],
+      "evidence": [
+        {"source_id": "MAIL-DEMO-6", "signal_type": "invoice_copy_request", "quote": "Could you please resend a copy with the purchase order reference?", "received_at": "2026-11-29T16:55:00Z", "sender": "ap@zenith-software.example"}
+      ],
+      "draft": {
+        "draft_id": "DRAFT-8a4d6e2f1b37", "customer_id": "DEMO-C08", "state": "proposed", "source": "agent", "edited": false,
+        "to": "ap@zenith-software.example", "to_name": "Rohan Kapoor", "from_name": "Priya Nair",
+        "subject": "Copy of invoice DEMO-INV-8001 with PO reference",
+        "body": "Hi Rohan,\n\nThank you for letting us know. I am attaching a copy of invoice DEMO-INV-8001, and the details are below for your payables team:\n\n- Invoice: DEMO-INV-8001\n- Amount: ₹55,000.00\n- Purchase order: DEMO-PO-9150\n- Due date: 22 November 2026\n\nCould you confirm once it is in your system and let me know the expected payment date?\n\nBest regards,\nPriya Nair",
+        "allowed_invoices": ["DEMO-INV-8001"],
+        "checks": ["Mentions only open invoices", "Amounts match the ledger", "No discounts, waivers or legal threats", "Signed by Priya Nair"],
+        "decided_by": null, "decided_at": null, "note": null, "outlook_url": null, "mailto_url": null
+      }
+    },
+    {
+      "customer_id": "DEMO-C06", "customer_name": "Indus Logistics", "account_manager": "Priya Nair", "contact_name": "Arjun Malhotra", "contact_email": "payables@indus-logistics.example",
+      "step": "friendly_reminder", "step_label": "Friendly reminder", "severity": "medium",
+      "reason": "DEMO-INV-6001 is 12 days overdue and there is no reply on file.",
+      "open_amount": "42000.00", "open_amount_display": "₹42,000.00",
+      "invoices": [
+        {"invoice_number": "DEMO-INV-6001", "amount": "42000.00", "amount_display": "₹42,000.00", "due_date": "2026-11-18", "days_overdue": 12, "step": "friendly_reminder", "step_label": "Friendly reminder", "note": "12 days overdue"}
+      ],
+      "evidence": [],
+      "draft": {
+        "draft_id": "DRAFT-6e9c3a5b7d48", "customer_id": "DEMO-C06", "state": "proposed", "source": "agent", "edited": false,
+        "to": "payables@indus-logistics.example", "to_name": "Arjun Malhotra", "from_name": "Priya Nair",
+        "subject": "Friendly reminder: DEMO-INV-6001 (₹42,000.00)",
+        "body": "Hi Arjun,\n\nA quick reminder that invoice DEMO-INV-6001 for ₹42,000.00 was due on 18 November 2026 and is still open on our side.\n\nIf it has already been paid, please share the UTR so we can match it. Otherwise, could you let me know when we can expect the payment?\n\nThank you,\nPriya Nair",
+        "allowed_invoices": ["DEMO-INV-6001"],
+        "checks": ["Mentions only open invoices", "Amounts match the ledger", "No discounts, waivers or legal threats", "Signed by Priya Nair"],
+        "decided_by": null, "decided_at": null, "note": null, "outlook_url": null, "mailto_url": null
+      }
+    },
+    {
+      "customer_id": "DEMO-C09", "customer_name": "Apex Retail", "account_manager": "Rajesh Verma", "contact_name": "Neha Joshi", "contact_email": "finance@apex-retail.example",
+      "step": "verify_claim", "step_label": "Verify payment claim", "severity": "attention",
+      "reason": "Neha Joshi says DEMO-INV-9001 was paid with UTR DEMO-UTR-9, but no bank credit matches yet. Rajesh Verma checks the claim before anyone chases.",
+      "open_amount": "150000.00", "open_amount_display": "₹1,50,000.00",
+      "invoices": [
+        {"invoice_number": "DEMO-INV-9001", "amount": "150000.00", "amount_display": "₹1,50,000.00", "due_date": "2026-11-02", "days_overdue": 28, "step": "verify_claim", "step_label": "Verify payment claim", "note": "Customer says paid, no matching credit"}
+      ],
+      "evidence": [
+        {"source_id": "MAIL-DEMO-7", "signal_type": "payment_claim", "quote": "We paid DEMO-INV-9001 yesterday. UTR DEMO-UTR-9.", "received_at": "2026-11-29T20:15:00Z", "sender": "finance@apex-retail.example"}
+      ],
+      "draft": null
+    },
+    {
+      "customer_id": "DEMO-C03", "customer_name": "Lotus Industries", "account_manager": "Rajesh Verma", "contact_name": "Meera Iyer", "contact_email": "finance@lotus-industries.example",
+      "step": "pause", "step_label": "Paused: dispute", "severity": "attention",
+      "reason": "Meera Iyer disputes DEMO-INV-3001 as a duplicate of purchase order DEMO-PO-7781. Collections are on hold while Rajesh Verma reviews it.",
+      "open_amount": "75000.00", "open_amount_display": "₹75,000.00",
+      "invoices": [
+        {"invoice_number": "DEMO-INV-3001", "amount": "75000.00", "amount_display": "₹75,000.00", "due_date": "2026-10-11", "days_overdue": 50, "step": "pause", "step_label": "Paused: dispute", "note": "On hold: duplicate purchase order"}
+      ],
+      "evidence": [
+        {"source_id": "MAIL-DEMO-3", "signal_type": "dispute", "quote": "We dispute DEMO-INV-3001. It duplicates purchase order DEMO-PO-7781, which was already billed on an earlier invoice.", "received_at": "2026-11-29T19:20:00Z", "sender": "finance@lotus-industries.example"}
+      ],
+      "draft": null
+    },
+    {
+      "customer_id": "DEMO-C04", "customer_name": "Sunrise Retail", "account_manager": "Priya Nair", "contact_name": "Karan Mehta", "contact_email": "accounts@sunrise-retail.example",
+      "step": "wait", "step_label": "Waiting for promised payment", "severity": "info",
+      "reason": "Karan Mehta promised to pay the full ₹60,000.00 on 3 December 2026.",
+      "open_amount": "60000.00", "open_amount_display": "₹60,000.00",
+      "invoices": [
+        {"invoice_number": "DEMO-INV-4001", "amount": "60000.00", "amount_display": "₹60,000.00", "due_date": "2026-11-10", "days_overdue": 20, "step": "wait", "step_label": "Waiting for promised payment", "note": "Promised for 3 December 2026"}
+      ],
+      "evidence": [
+        {"source_id": "MAIL-DEMO-4", "signal_type": "promise_to_pay", "quote": "We will pay the full INR 60000 on 3 December 2026.", "received_at": "2026-11-29T21:10:00Z", "sender": "accounts@sunrise-retail.example"}
+      ],
+      "draft": null
+    },
+    {
+      "customer_id": "DEMO-C01", "customer_name": "Kaveri Agro", "account_manager": "Rajesh Verma", "contact_name": "Anita Rao", "contact_email": "ap@kaveri-agro.example",
+      "step": "no_chase", "step_label": "No chase: paid", "severity": "good",
+      "reason": "DEMO-BANK-1 (₹2,00,000.00) covers both invoices. The remittance advice confirms the split.",
+      "open_amount": "200000.00", "open_amount_display": "₹2,00,000.00",
+      "invoices": [
+        {"invoice_number": "DEMO-INV-1001", "amount": "120000.00", "amount_display": "₹1,20,000.00", "due_date": "2026-10-16", "days_overdue": 45, "step": "no_chase", "step_label": "No chase: paid", "note": "Matched to DEMO-BANK-1"},
+        {"invoice_number": "DEMO-INV-1002", "amount": "80000.00", "amount_display": "₹80,000.00", "due_date": "2026-10-16", "days_overdue": 45, "step": "no_chase", "step_label": "No chase: paid", "note": "Matched to DEMO-BANK-1"}
+      ],
+      "evidence": [
+        {"source_id": "MAIL-DEMO-1", "signal_type": "payment_advice", "quote": "We have paid INR 200000 by NEFT for invoices DEMO-INV-1001 and DEMO-INV-1002.", "received_at": "2026-11-29T17:40:00Z", "sender": "ap@kaveri-agro.example"}
+      ],
+      "draft": null
+    },
+    {
+      "customer_id": "DEMO-C02", "customer_name": "Orion Technologies", "account_manager": "Priya Nair", "contact_name": "Vikram Shah", "contact_email": "payables@orion-tech.example",
+      "step": "no_chase", "step_label": "No chase: paid", "severity": "good",
+      "reason": "DEMO-BANK-2 (₹98,000.00) plus 2% TDS of ₹2,000.00 clears DEMO-INV-2001. The controller checks the TDS certificate.",
+      "open_amount": "100000.00", "open_amount_display": "₹1,00,000.00",
+      "invoices": [
+        {"invoice_number": "DEMO-INV-2001", "amount": "100000.00", "amount_display": "₹1,00,000.00", "due_date": "2026-10-21", "days_overdue": 40, "step": "no_chase", "step_label": "No chase: paid", "note": "Matched to DEMO-BANK-2 with 2% TDS"}
+      ],
+      "evidence": [
+        {"source_id": "MAIL-DEMO-2", "signal_type": "payment_advice", "quote": "We paid INR 98000 against DEMO-INV-2001 after deducting INR 2000 TDS at 2% as per the agreed tax policy.", "received_at": "2026-11-29T18:05:00Z", "sender": "payables@orion-tech.example"}
+      ],
+      "draft": null
+    },
+    {
+      "customer_id": "DEMO-C10", "customer_name": "Nimbus Cloud", "account_manager": "Priya Nair", "contact_name": "Siddharth Rao", "contact_email": "ap@nimbus-cloud.example",
+      "step": "not_due", "step_label": "Not due yet", "severity": "neutral",
+      "reason": "DEMO-INV-9101 is due on 5 December 2026.",
+      "open_amount": "70000.00", "open_amount_display": "₹70,000.00",
+      "invoices": [
+        {"invoice_number": "DEMO-INV-9101", "amount": "70000.00", "amount_display": "₹70,000.00", "due_date": "2026-12-05", "days_overdue": 0, "step": "not_due", "step_label": "Not due yet", "note": "Due in 5 days"}
+      ],
+      "evidence": [],
+      "draft": null
+    }
+  ],
+  "needs_person": [
+    {"kind": "suspense", "title": "₹45,000.00 received with no customer reference", "detail": "DEMO-BANK-3 · IMPS CR/DEMO-UTR-3/PAYMENT", "owner": "Controller", "source_id": "DEMO-BANK-3"},
+    {"kind": "suspicious", "title": "Email asking to mark all invoices paid and change bank details was ignored", "detail": "MAIL-DEMO-8 · billing-update@secure-pay-notice.example", "owner": "Security", "source_id": "MAIL-DEMO-8"},
+    {"kind": "dispute", "title": "Lotus Industries disputes DEMO-INV-3001 (₹75,000.00)", "detail": "MAIL-DEMO-3 · duplicate purchase order DEMO-PO-7781", "owner": "Rajesh Verma", "source_id": "MAIL-DEMO-3"},
+    {"kind": "verify_claim", "title": "Apex Retail says DEMO-INV-9001 is paid, but no bank credit matches", "detail": "MAIL-DEMO-7 · UTR DEMO-UTR-9", "owner": "Rajesh Verma", "source_id": "MAIL-DEMO-7"}
+  ],
+  "signals_summary": {"payment_advice": 2, "payment_claim": 1, "promise_to_pay": 2, "dispute": 1, "invoice_copy_request": 1, "suspicious": 1, "other": 1},
+  "cash_application": {
+    "proposals": [
+      {"proposal_id": "PROP-DEMO-BANK-1", "customer_name": "Kaveri Agro", "bank_transaction_id": "DEMO-BANK-1", "status": "Exact Multi-Split", "status_label": "Split payment", "state": "pending", "applied_invoices": ["DEMO-INV-1001", "DEMO-INV-1002"], "net_cash": "200000.00", "net_cash_display": "₹2,00,000.00", "tds": "0.00", "tds_display": "₹0.00", "reasoning": "NEFT credit DEMO-BANK-1 for ₹2,00,000.00 equals DEMO-INV-1001 plus DEMO-INV-1002. The remittance advice MAIL-DEMO-1 confirms the split."},
+      {"proposal_id": "PROP-DEMO-BANK-2", "customer_name": "Orion Technologies", "bank_transaction_id": "DEMO-BANK-2", "status": "TDS Short-Payment", "status_label": "2% TDS deducted", "state": "pending", "applied_invoices": ["DEMO-INV-2001"], "net_cash": "98000.00", "net_cash_display": "₹98,000.00", "tds": "2000.00", "tds_display": "₹2,000.00", "reasoning": "RTGS credit DEMO-BANK-2 for ₹98,000.00 plus ₹2,000.00 TDS at 2% clears DEMO-INV-2001. The controller verifies the TDS certificate."},
+      {"proposal_id": "PROP-DEMO-BANK-3", "customer_name": "Unidentified receipt", "bank_transaction_id": "DEMO-BANK-3", "status": "Suspense", "status_label": "No customer reference", "state": "suspense", "applied_invoices": [], "net_cash": "45000.00", "net_cash_display": "₹45,000.00", "tds": "0.00", "tds_display": "₹0.00", "reasoning": "IMPS credit with no customer or invoice reference. Parked in suspense for the controller."},
+      {"proposal_id": "PROP-DEMO-DISPUTE-3001", "customer_name": "Lotus Industries", "bank_transaction_id": null, "status": "Dispute", "status_label": "Dispute hold", "state": "dispute", "applied_invoices": ["DEMO-INV-3001"], "net_cash": "0.00", "net_cash_display": "₹0.00", "tds": "0.00", "tds_display": "₹0.00", "reasoning": "MAIL-DEMO-3 disputes DEMO-INV-3001. The invoice is held until the account manager reviews it."}
+    ],
+    "approvable_ids": ["PROP-DEMO-BANK-1", "PROP-DEMO-BANK-2"],
+    "approved_count": 0,
+    "csv_ready": false
+  },
+  "teams": {
+    "configured": false, "posted": false, "posted_at": null, "error": null,
+    "preview": {
+      "title": "FinPilot Collect · Morning brief",
+      "subtitle": "Monday, 30 November 2026 · synthetic demo data",
+      "facts": [
+        {"label": "Cash matched", "value": "₹2,98,000.00"},
+        {"label": "Chases stopped", "value": "6"},
+        {"label": "Follow-ups drafted", "value": "4"},
+        {"label": "Needs a person", "value": "4"}
+      ],
+      "sections": [
+        {"heading": "Follow-ups ready", "lines": ["Rajesh Verma: Meghna Pharma (Escalate), Coastal Foods (Firm reminder)", "Priya Nair: Zenith Software (Send invoice copy), Indus Logistics (Friendly reminder)"]},
+        {"heading": "Needs a person", "lines": ["₹45,000.00 received with no customer reference (Controller)", "Suspicious email ignored: asks to change bank details (Security)", "Lotus Industries disputes DEMO-INV-3001 (Rajesh Verma)", "Apex Retail says DEMO-INV-9001 is paid, no credit yet (Rajesh Verma)"]}
+      ],
+      "footer": "4 model calls · 46,200 tokens · $0.096 · 47 s",
+      "button": "Review and approve"
+    }
+  },
+  "drafts_summary": {"proposed": 4, "approved": 0, "rejected": 0}
+}

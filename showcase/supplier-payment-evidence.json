@@ -1,0 +1,704 @@
+{
+  "schema_version": 1,
+  "synthetic_data": true,
+  "exported_at": "2026-11-30T10:07:19.077510+00:00",
+  "case": {
+    "id": "7457c4ad854c4338b7b0e06c16595aa0",
+    "created_by": "admin",
+    "created_at": "2026-11-30T10:06:33.177254+00:00",
+    "version": 4,
+    "status": "approved"
+  },
+  "cash_snapshot": {
+    "currency": "INR",
+    "opening_cash": "250000.00",
+    "cash_floor": "150000.00",
+    "bank_snapshot_id": "DEMO-CASH-001",
+    "opening_date": "2026-12-01",
+    "forecast": {
+      "id": "DEMO-AR-180",
+      "customer": "DEMO-CUSTOMER-01",
+      "reference": "DEMO-AR-180",
+      "amount": "180000.00",
+      "currency": "INR",
+      "expected_date": "2026-12-02"
+    }
+  },
+  "evidence": [
+    {
+      "filename": "supplier-agreement.pdf",
+      "sha256": "ee0da619e9da059e75ba639764941ffd46f83f276a4bcc26501a85b782bc9dda",
+      "location_type": "page",
+      "id": "7256012e19dd4c5fa08cbd5aecab5c80",
+      "kind": "agreement",
+      "version": 1,
+      "added_at": "2026-11-30T10:06:35.292187+00:00",
+      "added_by": "admin"
+    },
+    {
+      "filename": "supplier-invoice.pdf",
+      "sha256": "e1c63805d422d9cbb7f6c0f9db7b35c27047c43f8876d2e8074d3a8b922612db",
+      "location_type": "page",
+      "id": "06a486bacc6144ad80119a38e96de791",
+      "kind": "invoice",
+      "version": 2,
+      "added_at": "2026-11-30T10:06:35.918456+00:00",
+      "added_by": "admin"
+    },
+    {
+      "terms": {
+        "supplier_id": "DEMO-SUPPLIER-01",
+        "invoice_id": "DEMO-AP-170",
+        "invoice_date": "2026-12-01",
+        "amount": "170000.00",
+        "currency": "INR",
+        "payment_terms_days": 2,
+        "due_date": "2026-12-03"
+      },
+      "citations": {
+        "agreement_supplier": {
+          "value": "DEMO-SUPPLIER-01",
+          "location": 1,
+          "quote": "Supplier ID: DEMO-SUPPLIER-01",
+          "source_id": "7256012e19dd4c5fa08cbd5aecab5c80",
+          "location_type": "page"
+        },
+        "payment_terms_days": {
+          "value": "2",
+          "location": 2,
+          "quote": "Payment is due 2 calendar days after the invoice date.",
+          "source_id": "7256012e19dd4c5fa08cbd5aecab5c80",
+          "location_type": "page"
+        },
+        "invoice_supplier": {
+          "value": "DEMO-SUPPLIER-01",
+          "location": 1,
+          "quote": "Supplier ID: DEMO-SUPPLIER-01",
+          "source_id": "06a486bacc6144ad80119a38e96de791",
+          "location_type": "page"
+        },
+        "invoice_id": {
+          "value": "DEMO-AP-170",
+          "location": 1,
+          "quote": "Invoice ID: DEMO-AP-170",
+          "source_id": "06a486bacc6144ad80119a38e96de791",
+          "location_type": "page"
+        },
+        "invoice_date": {
+          "value": "2026-12-01",
+          "location": 1,
+          "quote": "Invoice date: 2026-12-01",
+          "source_id": "06a486bacc6144ad80119a38e96de791",
+          "location_type": "page"
+        },
+        "amount": {
+          "value": "170000.00",
+          "location": 1,
+          "quote": "Invoice total: INR 170,000.00",
+          "source_id": "06a486bacc6144ad80119a38e96de791",
+          "location_type": "page"
+        },
+        "currency": {
+          "value": "INR",
+          "location": 1,
+          "quote": "Invoice total: INR 170,000.00",
+          "source_id": "06a486bacc6144ad80119a38e96de791",
+          "location_type": "page"
+        }
+      },
+      "run_id": "e5632fd6eb7845d7a8e418b0e68567f4",
+      "documents": {
+        "agreement": "7256012e19dd4c5fa08cbd5aecab5c80",
+        "invoice": "06a486bacc6144ad80119a38e96de791"
+      },
+      "id": "5e8dbf3fb0d941de84982c579ee83004",
+      "kind": "verified_terms",
+      "version": 3,
+      "added_at": "2026-11-30T10:06:45.674573+00:00",
+      "added_by": "admin"
+    },
+    {
+      "transaction_id": "DEMO-BANK-180",
+      "reference": "DEMO-AR-180",
+      "customer": "DEMO-CUSTOMER-01",
+      "amount": "180000.00",
+      "currency": "INR",
+      "value_date": "2026-12-02",
+      "status": "settled",
+      "filename": "bank-confirmation.csv",
+      "sha256": "c8a4ea7c5ffb92143f0fe43da42f14afbe08db076b9eefb5ff1b9ba98ac53850",
+      "provenance": "Synthetic bank CSV",
+      "id": "7c29024f533046478816343ad1270d3d",
+      "kind": "receipt",
+      "version": 4,
+      "added_at": "2026-11-30T10:06:59.913483+00:00",
+      "added_by": "admin"
+    }
+  ],
+  "runs": [
+    {
+      "id": "e5632fd6eb7845d7a8e418b0e68567f4",
+      "case_id": "7457c4ad854c4338b7b0e06c16595aa0",
+      "version": 2,
+      "kind": "extract",
+      "state": "complete",
+      "created_at": "2026-11-30T10:06:38.424354+00:00",
+      "completed_at": "2026-11-30T10:06:41.842855+00:00",
+      "payload": {
+        "citations": {
+          "agreement_supplier": {
+            "value": "DEMO-SUPPLIER-01",
+            "location": 1,
+            "quote": "Supplier ID: DEMO-SUPPLIER-01",
+            "source_id": "7256012e19dd4c5fa08cbd5aecab5c80",
+            "location_type": "page"
+          },
+          "payment_terms_days": {
+            "value": "2",
+            "location": 2,
+            "quote": "Payment is due 2 calendar days after the invoice date.",
+            "source_id": "7256012e19dd4c5fa08cbd5aecab5c80",
+            "location_type": "page"
+          },
+          "invoice_supplier": {
+            "value": "DEMO-SUPPLIER-01",
+            "location": 1,
+            "quote": "Supplier ID: DEMO-SUPPLIER-01",
+            "source_id": "06a486bacc6144ad80119a38e96de791",
+            "location_type": "page"
+          },
+          "invoice_id": {
+            "value": "DEMO-AP-170",
+            "location": 1,
+            "quote": "Invoice ID: DEMO-AP-170",
+            "source_id": "06a486bacc6144ad80119a38e96de791",
+            "location_type": "page"
+          },
+          "invoice_date": {
+            "value": "2026-12-01",
+            "location": 1,
+            "quote": "Invoice date: 2026-12-01",
+            "source_id": "06a486bacc6144ad80119a38e96de791",
+            "location_type": "page"
+          },
+          "amount": {
+            "value": "170000.00",
+            "location": 1,
+            "quote": "Invoice total: INR 170,000.00",
+            "source_id": "06a486bacc6144ad80119a38e96de791",
+            "location_type": "page"
+          },
+          "currency": {
+            "value": "INR",
+            "location": 1,
+            "quote": "Invoice total: INR 170,000.00",
+            "source_id": "06a486bacc6144ad80119a38e96de791",
+            "location_type": "page"
+          }
+        },
+        "issues": [],
+        "terms": {
+          "supplier_id": "DEMO-SUPPLIER-01",
+          "invoice_id": "DEMO-AP-170",
+          "invoice_date": "2026-12-01",
+          "amount": "170000.00",
+          "currency": "INR",
+          "payment_terms_days": 2,
+          "due_date": "2026-12-03"
+        },
+        "trace": [
+          {
+            "tool": "submit_document_terms",
+            "inputs": {
+              "agreement_supplier": {
+                "value": "DEMO-SUPPLIER-01",
+                "location": 1,
+                "quote": "Supplier ID: DEMO-SUPPLIER-01"
+              },
+              "payment_terms_days": {
+                "value": "2",
+                "location": 2,
+                "quote": "Payment is due 2 calendar days after the invoice date."
+              },
+              "invoice_supplier": {
+                "value": "DEMO-SUPPLIER-01",
+                "location": 1,
+                "quote": "Supplier ID: DEMO-SUPPLIER-01"
+              },
+              "invoice_id": {
+                "value": "DEMO-AP-170",
+                "location": 1,
+                "quote": "Invoice ID: DEMO-AP-170"
+              },
+              "invoice_date": {
+                "value": "2026-12-01",
+                "location": 1,
+                "quote": "Invoice date: 2026-12-01"
+              },
+              "amount": {
+                "value": "170000.00",
+                "location": 1,
+                "quote": "Invoice total: INR 170,000.00"
+              },
+              "currency": {
+                "value": "INR",
+                "location": 1,
+                "quote": "Invoice total: INR 170,000.00"
+              }
+            },
+            "outputs": {
+              "citations": {
+                "agreement_supplier": {
+                  "value": "DEMO-SUPPLIER-01",
+                  "location": 1,
+                  "quote": "Supplier ID: DEMO-SUPPLIER-01",
+                  "source_id": "7256012e19dd4c5fa08cbd5aecab5c80",
+                  "location_type": "page"
+                },
+                "payment_terms_days": {
+                  "value": "2",
+                  "location": 2,
+                  "quote": "Payment is due 2 calendar days after the invoice date.",
+                  "source_id": "7256012e19dd4c5fa08cbd5aecab5c80",
+                  "location_type": "page"
+                },
+                "invoice_supplier": {
+                  "value": "DEMO-SUPPLIER-01",
+                  "location": 1,
+                  "quote": "Supplier ID: DEMO-SUPPLIER-01",
+                  "source_id": "06a486bacc6144ad80119a38e96de791",
+                  "location_type": "page"
+                },
+                "invoice_id": {
+                  "value": "DEMO-AP-170",
+                  "location": 1,
+                  "quote": "Invoice ID: DEMO-AP-170",
+                  "source_id": "06a486bacc6144ad80119a38e96de791",
+                  "location_type": "page"
+                },
+                "invoice_date": {
+                  "value": "2026-12-01",
+                  "location": 1,
+                  "quote": "Invoice date: 2026-12-01",
+                  "source_id": "06a486bacc6144ad80119a38e96de791",
+                  "location_type": "page"
+                },
+                "amount": {
+                  "value": "170000.00",
+                  "location": 1,
+                  "quote": "Invoice total: INR 170,000.00",
+                  "source_id": "06a486bacc6144ad80119a38e96de791",
+                  "location_type": "page"
+                },
+                "currency": {
+                  "value": "INR",
+                  "location": 1,
+                  "quote": "Invoice total: INR 170,000.00",
+                  "source_id": "06a486bacc6144ad80119a38e96de791",
+                  "location_type": "page"
+                }
+              },
+              "issues": [],
+              "terms": {
+                "supplier_id": "DEMO-SUPPLIER-01",
+                "invoice_id": "DEMO-AP-170",
+                "invoice_date": "2026-12-01",
+                "amount": "170000.00",
+                "currency": "INR",
+                "payment_terms_days": 2,
+                "due_date": "2026-12-03"
+              }
+            },
+            "evidence_ids": [
+              "7256012e19dd4c5fa08cbd5aecab5c80",
+              "06a486bacc6144ad80119a38e96de791"
+            ],
+            "status": "complete",
+            "timestamp": "2026-11-30T10:06:41.675061+00:00",
+            "duration_ms": 2986.59
+          }
+        ]
+      },
+      "provider_usage": [
+        {
+          "purpose": "payment.extraction",
+          "model": "gpt-6.2-sol",
+          "response_id": "resp_08cb3fdc170aa4a4016b0d4aaf2dc88197a58e5f3cb77d055a",
+          "input_tokens": 1105,
+          "output_tokens": 218,
+          "total_tokens": 1323,
+          "latency_ms": 2584,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "2709ed4f4bd54c76b71d76fc3a6edccc",
+      "case_id": "7457c4ad854c4338b7b0e06c16595aa0",
+      "version": 3,
+      "kind": "analyze",
+      "state": "complete",
+      "created_at": "2026-11-30T10:06:47.963706+00:00",
+      "completed_at": "2026-11-30T10:06:55.782737+00:00",
+      "payload": {
+        "calculation": {
+          "currency": "INR",
+          "opening_cash": "250000.00",
+          "supplier_payment": "170000.00",
+          "expected_receipt": "180000.00",
+          "receipt_counted": "0.00",
+          "minimum_buffer": "150000.00",
+          "closing_cash": "80000.00",
+          "buffer_impact": "-70000.00",
+          "shortfall": "70000.00",
+          "receipt_status": "forecast",
+          "due_date": "2026-12-03",
+          "eligible": false,
+          "reasons": [
+            "Receipt is not verified as available before the supplier payment.",
+            "Cash after payment would fall below the minimum buffer."
+          ]
+        },
+        "explanation": "Hold the ₹170,000 payment: the ₹180,000 receipt is only forecast, not verified as available, so paying now would leave ₹80,000 in cash, ₹70,000 below the minimum buffer. The controller should verify that the receipt is available and recheck the cash buffer before approving.",
+        "evidence_ids": [
+          "5e8dbf3fb0d941de84982c579ee83004",
+          "DEMO-CASH-001",
+          "DEMO-AR-180"
+        ],
+        "trace": [
+          {
+            "tool": "read_case_evidence",
+            "inputs": {},
+            "outputs": {
+              "terms": {
+                "supplier_id": "DEMO-SUPPLIER-01",
+                "invoice_id": "DEMO-AP-170",
+                "invoice_date": "2026-12-01",
+                "amount": "170000.00",
+                "currency": "INR",
+                "payment_terms_days": 2,
+                "due_date": "2026-12-03"
+              },
+              "forecast": {
+                "id": "DEMO-AR-180",
+                "customer": "DEMO-CUSTOMER-01",
+                "reference": "DEMO-AR-180",
+                "amount": "180000.00",
+                "currency": "INR",
+                "expected_date": "2026-12-02"
+              },
+              "receipt": null,
+              "evidence_ids": [
+                "5e8dbf3fb0d941de84982c579ee83004",
+                "DEMO-CASH-001",
+                "DEMO-AR-180"
+              ]
+            },
+            "evidence_ids": [
+              "5e8dbf3fb0d941de84982c579ee83004",
+              "DEMO-CASH-001",
+              "DEMO-AR-180"
+            ],
+            "status": "complete",
+            "timestamp": "2026-11-30T10:06:49.917269+00:00",
+            "duration_ms": 0.05
+          },
+          {
+            "tool": "check_payment_risk",
+            "inputs": {},
+            "outputs": {
+              "eligible": false,
+              "reasons": [
+                "Receipt is not verified as available before the supplier payment.",
+                "Cash after payment would fall below the minimum buffer."
+              ]
+            },
+            "evidence_ids": [
+              "5e8dbf3fb0d941de84982c579ee83004",
+              "DEMO-CASH-001",
+              "DEMO-AR-180"
+            ],
+            "status": "complete",
+            "timestamp": "2026-11-30T10:06:51.750741+00:00",
+            "duration_ms": 0.05
+          },
+          {
+            "tool": "project_cash",
+            "inputs": {},
+            "outputs": {
+              "currency": "INR",
+              "opening_cash": "250000.00",
+              "supplier_payment": "170000.00",
+              "expected_receipt": "180000.00",
+              "receipt_counted": "0.00",
+              "minimum_buffer": "150000.00",
+              "closing_cash": "80000.00",
+              "buffer_impact": "-70000.00",
+              "shortfall": "70000.00",
+              "receipt_status": "forecast",
+              "due_date": "2026-12-03",
+              "eligible": false,
+              "reasons": [
+                "Receipt is not verified as available before the supplier payment.",
+                "Cash after payment would fall below the minimum buffer."
+              ]
+            },
+            "evidence_ids": [
+              "5e8dbf3fb0d941de84982c579ee83004",
+              "DEMO-CASH-001",
+              "DEMO-AR-180"
+            ],
+            "status": "complete",
+            "timestamp": "2026-11-30T10:06:53.629011+00:00",
+            "duration_ms": 0.04
+          }
+        ]
+      },
+      "provider_usage": [
+        {
+          "purpose": "payment.analysis",
+          "model": "gpt-6.2-sol",
+          "response_id": "resp_0b27b2c90e56c690016b0d4ab869bc8195b985ba12acdb298c",
+          "input_tokens": 256,
+          "output_tokens": 16,
+          "total_tokens": 272,
+          "latency_ms": 1415,
+          "error": null
+        },
+        {
+          "purpose": "payment.analysis",
+          "model": "gpt-6.2-sol",
+          "response_id": "resp_0b27b2c90e56c690016b0d4aba389c8195a2219723af309d7f",
+          "input_tokens": 474,
+          "output_tokens": 16,
+          "total_tokens": 490,
+          "latency_ms": 1455,
+          "error": null
+        },
+        {
+          "purpose": "payment.analysis",
+          "model": "gpt-6.2-sol",
+          "response_id": "resp_0b27b2c90e56c690016b0d4abc0e64819589fb8c3c4bbd0da1",
+          "input_tokens": 537,
+          "output_tokens": 14,
+          "total_tokens": 551,
+          "latency_ms": 1508,
+          "error": null
+        },
+        {
+          "purpose": "payment.analysis",
+          "model": "gpt-6.2-sol",
+          "response_id": "resp_0b27b2c90e56c690016b0d4abe04f081958e992cde44afb6fb",
+          "input_tokens": 704,
+          "output_tokens": 66,
+          "total_tokens": 770,
+          "latency_ms": 1736,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "89adf80881ce4ec8b0b15a5ec825a064",
+      "case_id": "7457c4ad854c4338b7b0e06c16595aa0",
+      "version": 4,
+      "kind": "analyze",
+      "state": "complete",
+      "created_at": "2026-11-30T10:07:02.219943+00:00",
+      "completed_at": "2026-11-30T10:07:12.549215+00:00",
+      "payload": {
+        "calculation": {
+          "currency": "INR",
+          "opening_cash": "250000.00",
+          "supplier_payment": "170000.00",
+          "expected_receipt": "180000.00",
+          "receipt_counted": "180000.00",
+          "minimum_buffer": "150000.00",
+          "closing_cash": "260000.00",
+          "buffer_impact": "110000.00",
+          "shortfall": "0.00",
+          "receipt_status": "bank_confirmed",
+          "due_date": "2026-12-03",
+          "eligible": true,
+          "reasons": []
+        },
+        "explanation": "The ₹180,000 receipt is bank-confirmed and settled, so it counts toward available cash; paying the ₹170,000 invoice would leave ₹260,000, or ₹110,000 above the minimum buffer. The risk check found no issues, so the controller should approve the payment for the December 3, 2026 due date rather than hold it.",
+        "evidence_ids": [
+          "5e8dbf3fb0d941de84982c579ee83004",
+          "DEMO-CASH-001",
+          "DEMO-AR-180",
+          "7c29024f533046478816343ad1270d3d"
+        ],
+        "trace": [
+          {
+            "tool": "read_case_evidence",
+            "inputs": {},
+            "outputs": {
+              "terms": {
+                "supplier_id": "DEMO-SUPPLIER-01",
+                "invoice_id": "DEMO-AP-170",
+                "invoice_date": "2026-12-01",
+                "amount": "170000.00",
+                "currency": "INR",
+                "payment_terms_days": 2,
+                "due_date": "2026-12-03"
+              },
+              "forecast": {
+                "id": "DEMO-AR-180",
+                "customer": "DEMO-CUSTOMER-01",
+                "reference": "DEMO-AR-180",
+                "amount": "180000.00",
+                "currency": "INR",
+                "expected_date": "2026-12-02"
+              },
+              "receipt": {
+                "transaction_id": "DEMO-BANK-180",
+                "reference": "DEMO-AR-180",
+                "customer": "DEMO-CUSTOMER-01",
+                "amount": "180000.00",
+                "currency": "INR",
+                "value_date": "2026-12-02",
+                "status": "settled",
+                "filename": "bank-confirmation.csv",
+                "sha256": "c8a4ea7c5ffb92143f0fe43da42f14afbe08db076b9eefb5ff1b9ba98ac53850",
+                "provenance": "Synthetic bank CSV",
+                "id": "7c29024f533046478816343ad1270d3d",
+                "kind": "receipt",
+                "version": 4,
+                "added_at": "2026-11-30T10:06:59.913483+00:00",
+                "added_by": "admin"
+              },
+              "evidence_ids": [
+                "5e8dbf3fb0d941de84982c579ee83004",
+                "DEMO-CASH-001",
+                "DEMO-AR-180",
+                "7c29024f533046478816343ad1270d3d"
+              ]
+            },
+            "evidence_ids": [
+              "5e8dbf3fb0d941de84982c579ee83004",
+              "DEMO-CASH-001",
+              "DEMO-AR-180",
+              "7c29024f533046478816343ad1270d3d"
+            ],
+            "status": "complete",
+            "timestamp": "2026-11-30T10:07:04.405699+00:00",
+            "duration_ms": 0.05
+          },
+          {
+            "tool": "check_payment_risk",
+            "inputs": {},
+            "outputs": {
+              "eligible": true,
+              "reasons": []
+            },
+            "evidence_ids": [
+              "5e8dbf3fb0d941de84982c579ee83004",
+              "DEMO-CASH-001",
+              "DEMO-AR-180",
+              "7c29024f533046478816343ad1270d3d"
+            ],
+            "status": "complete",
+            "timestamp": "2026-11-30T10:07:06.402991+00:00",
+            "duration_ms": 0.14
+          },
+          {
+            "tool": "project_cash",
+            "inputs": {},
+            "outputs": {
+              "currency": "INR",
+              "opening_cash": "250000.00",
+              "supplier_payment": "170000.00",
+              "expected_receipt": "180000.00",
+              "receipt_counted": "180000.00",
+              "minimum_buffer": "150000.00",
+              "closing_cash": "260000.00",
+              "buffer_impact": "110000.00",
+              "shortfall": "0.00",
+              "receipt_status": "bank_confirmed",
+              "due_date": "2026-12-03",
+              "eligible": true,
+              "reasons": []
+            },
+            "evidence_ids": [
+              "5e8dbf3fb0d941de84982c579ee83004",
+              "DEMO-CASH-001",
+              "DEMO-AR-180",
+              "7c29024f533046478816343ad1270d3d"
+            ],
+            "status": "complete",
+            "timestamp": "2026-11-30T10:07:08.249016+00:00",
+            "duration_ms": 0.05
+          }
+        ]
+      },
+      "provider_usage": [
+        {
+          "purpose": "payment.analysis",
+          "model": "gpt-6.2-sol",
+          "response_id": "resp_01fb5014362983a7016b0d4ac6bd1081959ef2560fbeb6f973",
+          "input_tokens": 256,
+          "output_tokens": 16,
+          "total_tokens": 272,
+          "latency_ms": 1636,
+          "error": null
+        },
+        {
+          "purpose": "payment.analysis",
+          "model": "gpt-6.2-sol",
+          "response_id": "resp_01fb5014362983a7016b0d4ac8d2f48195b17f4556b84649ef",
+          "input_tokens": 689,
+          "output_tokens": 16,
+          "total_tokens": 705,
+          "latency_ms": 1546,
+          "error": null
+        },
+        {
+          "purpose": "payment.analysis",
+          "model": "gpt-6.2-sol",
+          "response_id": "resp_01fb5014362983a7016b0d4acab8b88195ae79a4189913491f",
+          "input_tokens": 729,
+          "output_tokens": 14,
+          "total_tokens": 743,
+          "latency_ms": 1435,
+          "error": null
+        },
+        {
+          "purpose": "payment.analysis",
+          "model": "gpt-6.2-sol",
+          "response_id": "resp_01fb5014362983a7016b0d4acc93e08195b6f77b8fdad49405",
+          "input_tokens": 875,
+          "output_tokens": 78,
+          "total_tokens": 953,
+          "latency_ms": 3823,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "1d185ced85bc4bccb05c0f7e5b90d3f7",
+      "case_id": "7457c4ad854c4338b7b0e06c16595aa0",
+      "run_id": "2709ed4f4bd54c76b71d76fc3a6edccc",
+      "action": "hold",
+      "actor": "admin",
+      "decided_at": "2026-11-30T10:06:57.208191+00:00",
+      "payload": {
+        "reason": "Hold until the expected receipt is confirmed.",
+        "evidence_version": 3
+      }
+    },
+    {
+      "id": "328cfd7edb0d4e618f12c9693d215594",
+      "case_id": "7457c4ad854c4338b7b0e06c16595aa0",
+      "run_id": "89adf80881ce4ec8b0b15a5ec825a064",
+      "action": "approve",
+      "actor": "admin",
+      "decided_at": "2026-11-30T10:07:16.410825+00:00",
+      "payload": {
+        "reason": "Matched bank receipt and reviewed the cash buffer.",
+        "evidence_version": 4
+      }
+    }
+  ]
+}

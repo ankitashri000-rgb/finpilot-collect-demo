@@ -1,0 +1,2 @@
+transaction_id,reference,customer,amount,currency,value_date,status
+DEMO-BANK-180,DEMO-AR-180,DEMO-CUSTOMER-01,180000.00,INR,2026-12-02,settled

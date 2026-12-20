@@ -1,0 +1,2 @@
+const {defineConfig}=require('@playwright/test');
+module.exports=defineConfig({testDir:'./tests/browser',workers:1,retries:0,timeout:120000,expect:{timeout:20000},reporter:'list',outputDir:'artifacts/browser',use:{baseURL:process.env.HUB_BASE_URL||'http://127.0.0.1:8026',viewport:{width:1440,height:1000},screenshot:'only-on-failure'},webServer:process.env.HUB_BASE_URL?undefined:{command:'.venv/bin/python scripts/preview.py',url:'http://127.0.0.1:8026/api/v1/health',timeout:30000}});

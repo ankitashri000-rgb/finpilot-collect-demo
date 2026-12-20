@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="color-scheme" content="light"/>
+<title>FinPilot Collect</title>
+<link rel="icon" href="data:,"/>
+<link rel="stylesheet" href="/assets/collect.css?v=2bd420e76c78"/>
+<script defer src="/assets/vendor/lucide.js?v=857bd2f08ac8"></script>
+<script defer src="/assets/collect.js?v=4fffec8ae221"></script>
+</head>
+<body>
+<div id="collect-app" class="app" data-view="boot">
+  <div id="boot" class="boot" role="status">
+    
+    <span class="spinner" aria-hidden="true"></span>
+    <span class="sr-only">Loading FinPilot Collect</span>
+  </div>
+
+  <section id="login-screen" class="login" aria-labelledby="login-title" hidden>
+    <form id="login-form" class="login-card" novalidate>
+      
+      <h1 id="login-title" class="login-title">FinPilot Collect</h1>
+      <p class="login-subtitle">The morning collections agent</p>
+      <div class="field">
+        <label for="login-username">Username</label>
+        <input id="login-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required/>
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required/>
+      </div>
+      <p id="login-error" class="form-error" role="alert" hidden></p>
+      <button id="login-submit" class="btn btn-primary btn-lg btn-block" type="submit">Sign in</button>
+      <p class="login-note"><i data-lucide="shield-check" aria-hidden="true"></i><span>All approvals are recorded. People control every transaction.</span></p>
+    </form>
+  </section>
+
+  <div id="shell" class="shell" hidden>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#today">
+          
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-name">FinPilot Collect</span>
+        </a>
+        <span class="chip-demo" hidden><i data-lucide="flask-conical" aria-hidden="true"></i>Sample data</span>
+        <nav class="tabs" aria-label="Main">
+          <a class="tab" href="#today" data-route="today">Today</a>
+          <a class="tab" href="#review" data-route="review">Review<span id="review-count" class="tab-count" hidden></span></a>
+          <a class="tab" href="#costs" data-route="costs">Governance & Costs</a>
+        </nav>
+        <div class="topbar-end">
+          <a class="workspace-link" href="/workspace" target="_blank" rel="noopener">Full workspace <span class="ext-arrow">↗</span></a>
+          <div class="user" id="user-badge">
+            <span class="avatar" id="user-avatar" aria-hidden="true"></span>
+            <span class="user-text"><span class="user-name" id="user-name"></span><span class="user-role" id="user-role"></span></span>
+          </div>
+          <button id="sign-out" class="btn btn-ghost btn-sm" type="button"><i data-lucide="log-out" aria-hidden="true"></i>Sign out</button>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="container main" tabindex="-1">
+      <section id="view-today" class="view" aria-label="Today" hidden></section>
+      <section id="view-review" class="view" aria-label="Review" hidden></section>
+      <section id="view-costs" class="view" aria-label="Cost and trust" hidden></section>
+    </main>
+    <footer class="footer"><div class="container">Version 1.0 · Azure Container Apps · AI-Powered Collections</div></footer>
+  </div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+</div>
+<noscript><p class="noscript">FinPilot Collect needs JavaScript to run.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,11 @@
+document.getElementById("curr-inr-btn").addEventListener("click",function(event){setCurrency('INR')});
+document.getElementById("curr-usd-btn").addEventListener("click",function(event){setCurrency('USD')});
+document.getElementById("bind-48").addEventListener("click",function(event){openFoundryConfigModal()});
+document.getElementById("bind-51").addEventListener("click",function(event){logout()});
+document.getElementById("nav-tab-dashboard").addEventListener("click",function(event){switchTab('tab-dashboard')});
+document.getElementById("nav-tab-ledger").addEventListener("click",function(event){switchTab('tab-ledger')});
+document.getElementById("nav-tab-warroom").addEventListener("click",function(event){switchTab('tab-warroom')});
+document.getElementById("nav-tab-ingestion").addEventListener("click",function(event){switchTab('tab-ingestion')});
+document.getElementById("nav-tab-integrations").addEventListener("click",function(event){switchTab('tab-integrations')});
+document.getElementById("nav-tab-usage").addEventListener("click",function(event){switchTab('tab-usage')});
+document.getElementById("nav-tab-audit").addEventListener("click",function(event){switchTab('tab-audit')});

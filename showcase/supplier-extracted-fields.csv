@@ -1,0 +1,9 @@
+﻿field,value,source_id,location_type,location,source_quote,issue
+agreement_supplier,DEMO-SUPPLIER-01,7256012e19dd4c5fa08cbd5aecab5c80,page,1,Supplier ID: DEMO-SUPPLIER-01,
+payment_terms_days,2,7256012e19dd4c5fa08cbd5aecab5c80,page,2,Payment is due 2 calendar days after the invoice date.,
+invoice_supplier,DEMO-SUPPLIER-01,06a486bacc6144ad80119a38e96de791,page,1,Supplier ID: DEMO-SUPPLIER-01,
+invoice_id,DEMO-AP-170,06a486bacc6144ad80119a38e96de791,page,1,Invoice ID: DEMO-AP-170,
+invoice_date,2026-12-01,06a486bacc6144ad80119a38e96de791,page,1,Invoice date: 2026-12-01,
+amount,170000.00,06a486bacc6144ad80119a38e96de791,page,1,"Invoice total: INR 170,000.00",
+currency,INR,06a486bacc6144ad80119a38e96de791,page,1,"Invoice total: INR 170,000.00",
+due_date,2026-12-03,,,,,

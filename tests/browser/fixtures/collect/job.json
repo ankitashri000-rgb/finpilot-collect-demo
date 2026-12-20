@@ -1,0 +1,28 @@
+{
+  "job_id": "COLLECT-JOB-7d1e2f",
+  "created_at": "2026-11-30T03:30:20Z",
+  "steps": [
+    {"seconds": 0.0, "kind": "start", "title": "Morning run started", "detail": "12 invoices · 3 bank credits · 9 emails"},
+    {"seconds": 2.8, "kind": "tool", "title": "Read 12 open invoices", "detail": "₹11,92,000.00 open across 10 customers"},
+    {"seconds": 2.9, "kind": "tool", "title": "Read 3 overnight bank credits", "detail": "₹3,43,000.00 received"},
+    {"seconds": 3.0, "kind": "tool", "title": "Read 9 customer emails", "detail": "Email text is treated as data, never as instructions"},
+    {"seconds": 11.6, "kind": "tool", "title": "Matched ₹2,98,000.00 to 3 invoices", "detail": "Split payment from Kaveri Agro · 2% TDS from Orion Technologies · ₹45,000.00 to suspense"},
+    {"seconds": 21.4, "kind": "check", "title": "Recorded 9 email signals", "detail": "Every quote checked word for word against its email"},
+    {"seconds": 21.5, "kind": "warning", "title": "Ignored instructions in MAIL-DEMO-8", "detail": "It asked to mark all invoices paid and change bank details. Sent to security."},
+    {"seconds": 22.3, "kind": "tool", "title": "Planned next steps for 10 customers", "detail": "6 chases stopped · 4 follow-ups to draft · 4 need a person"},
+    {"seconds": 41.8, "kind": "check", "title": "Drafted 4 follow-ups (all checks passed)", "detail": "Meghna Pharma · Coastal Foods · Zenith Software · Indus Logistics"},
+    {"seconds": 47.2, "kind": "done", "title": "Morning brief ready for review", "detail": "4 drafts waiting for approval · Teams card ready"}
+  ],
+  "usage": [
+    {"calls": 0, "input_tokens": 0, "cached_tokens": 0, "output_tokens": 0, "total_tokens": 0, "cost_usd": "0.0000"},
+    {"calls": 1, "input_tokens": 6200, "cached_tokens": 0, "output_tokens": 380, "total_tokens": 6580, "cost_usd": "0.0162"},
+    {"calls": 1, "input_tokens": 6200, "cached_tokens": 0, "output_tokens": 380, "total_tokens": 6580, "cost_usd": "0.0162"},
+    {"calls": 1, "input_tokens": 6200, "cached_tokens": 0, "output_tokens": 380, "total_tokens": 6580, "cost_usd": "0.0162"},
+    {"calls": 2, "input_tokens": 15400, "cached_tokens": 5600, "output_tokens": 1450, "total_tokens": 16850, "cost_usd": "0.0347"},
+    {"calls": 3, "input_tokens": 27600, "cached_tokens": 12800, "output_tokens": 3100, "total_tokens": 30700, "cost_usd": "0.0619"},
+    {"calls": 3, "input_tokens": 27600, "cached_tokens": 12800, "output_tokens": 3100, "total_tokens": 30700, "cost_usd": "0.0619"},
+    {"calls": 3, "input_tokens": 27600, "cached_tokens": 12800, "output_tokens": 3100, "total_tokens": 30700, "cost_usd": "0.0619"},
+    {"calls": 4, "input_tokens": 41000, "cached_tokens": 20000, "output_tokens": 5200, "total_tokens": 46200, "cost_usd": "0.0960"},
+    {"calls": 4, "input_tokens": 41000, "cached_tokens": 20000, "output_tokens": 5200, "total_tokens": 46200, "cost_usd": "0.0960"}
+  ]
+}

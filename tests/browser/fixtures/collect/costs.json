@@ -1,0 +1,51 @@
+{
+  "prices": {
+    "model": "gpt-6.2-sol",
+    "label": "GPT-6.2 Sol, short context, Global Standard, West Europe",
+    "input_per_million": "2.00",
+    "cached_input_per_million": "0.10",
+    "output_per_million": "10.00",
+    "source": "Azure Retail Prices API, effective 2026-11-01"
+  },
+  "latest_run": {"run_id": "COLLECT-4b8e0c2d9f61", "calls": 4, "total_tokens": 46200, "cached_tokens": 20000, "cost_usd": "0.0960", "elapsed_seconds": 47.2, "minutes_saved": 75},
+  "month_to_date": {"runs": 9, "calls": 38, "total_tokens": 414600, "cost_usd": "0.8710"},
+  "projection": {
+    "runs_per_month": 22,
+    "ai_cost_usd": "2.11",
+    "hosting_usd": "7.78",
+    "total_usd": "9.89",
+    "note": "22 working mornings at the latest run cost; hosting is 0.25 vCPU / 0.5 GiB kept warm. Shared environment costs are not included."
+  },
+  "runs": [
+    {"run_id": "COLLECT-4b8e0c2d9f61", "created_at": "2026-11-30T03:31:07Z", "calls": 4, "total_tokens": 46200, "cost_usd": "0.0960", "elapsed_seconds": 47.2, "minutes_saved": 75},
+    {"run_id": "COLLECT-1f7a9c3e5b20", "created_at": "2026-11-29T03:30:41Z", "calls": 4, "total_tokens": 47050, "cost_usd": "0.0991", "elapsed_seconds": 51.8, "minutes_saved": 75},
+    {"run_id": "COLLECT-9d2b6e4a8c13", "created_at": "2026-11-28T03:30:22Z", "calls": 5, "total_tokens": 52300, "cost_usd": "0.1124", "elapsed_seconds": 58.6, "minutes_saved": 75},
+    {"run_id": "COLLECT-3c5e7a9b1d42", "created_at": "2026-11-27T03:31:15Z", "calls": 4, "total_tokens": 45900, "cost_usd": "0.0948", "elapsed_seconds": 46.1, "minutes_saved": 75},
+    {"run_id": "COLLECT-6a8c0e2b4d57", "created_at": "2026-11-26T03:30:58Z", "calls": 4, "total_tokens": 46700, "cost_usd": "0.0972", "elapsed_seconds": 49.3, "minutes_saved": 75}
+  ],
+  "assumptions": [
+    {"label": "Apply one payment by hand", "value": "4 min", "source": "Nova AI0125: 52–80 payments in up to 4 h a week"},
+    {"label": "Write one follow-up", "value": "10 min", "source": "Team estimate"},
+    {"label": "Read and triage one email", "value": "3 min", "source": "Team estimate"},
+    {"label": "Time spent chasing overdue invoices (Malaysia)", "value": "~100 h a week", "source": "Nova AI0075 AR Pulse, to confirm with Finance"}
+  ],
+  "guardrails": [
+    "The model has no tools that send, post or change records.",
+    "Python computes every amount.",
+    "Every quote is checked word for word against its source email.",
+    "Drafts may mention only open invoices and their exact amounts. They may not offer discounts or waivers, threaten legal action or mention other customers.",
+    "Email text is treated as data. Injection attempts are flagged and ignored.",
+    "People approve every email and every cash application.",
+    "Each user has a token budget, and every model call is logged with its response ID."
+  ],
+  "audit": [
+    {"at": "2026-11-30T03:31:08Z", "user": "admin", "event": "collect.run.completed", "detail": "4 drafts ready · ₹2,98,000.00 matched"},
+    {"at": "2026-11-30T03:30:21Z", "user": "admin", "event": "collect.email.flagged", "detail": "MAIL-DEMO-8 ignored: asked to change bank details"},
+    {"at": "2026-11-30T03:30:20Z", "user": "admin", "event": "collect.run.started", "detail": "Morning run with 9 emails"},
+    {"at": "2026-11-30T03:30:19Z", "user": "admin", "event": "demo.reset", "detail": "Synthetic demo data reset"},
+    {"at": "2026-11-30T03:29:55Z", "user": "admin", "event": "session.login", "detail": ""},
+    {"at": "2026-11-29T04:04:02Z", "user": "admin", "event": "collect.netsuite.exported", "detail": "NetSuite import CSV · 3 lines"},
+    {"at": "2026-11-29T04:03:40Z", "user": "admin", "event": "collect.cash.approved", "detail": "2 payments · ₹2,98,000.00"},
+    {"at": "2026-11-29T04:02:11Z", "user": "admin", "event": "collect.draft.approved", "detail": "Meghna Pharma follow-up"}
+  ]
+}

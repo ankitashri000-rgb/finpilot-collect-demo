@@ -1,0 +1,66 @@
+{
+  "today": "2026-11-30",
+  "today_display": "Monday, 30 November 2026",
+  "dataset": {
+    "customers": 10,
+    "invoices": 12,
+    "overdue_invoices": 11,
+    "open_amount": "1192000.00",
+    "open_amount_display": "₹11,92,000.00",
+    "bank_credits": 3,
+    "emails": 9
+  },
+  "customers": [
+    {"customer_id": "DEMO-C01", "customer_name": "Kaveri Agro", "account_manager": "Rajesh Verma", "contact_name": "Anita Rao", "contact_email": "ap@kaveri-agro.example",
+     "invoices": [
+       {"invoice_number": "DEMO-INV-1001", "amount": "120000.00", "amount_display": "₹1,20,000.00", "days_overdue": 45},
+       {"invoice_number": "DEMO-INV-1002", "amount": "80000.00", "amount_display": "₹80,000.00", "days_overdue": 45}
+     ]},
+    {"customer_id": "DEMO-C02", "customer_name": "Orion Technologies", "account_manager": "Priya Nair", "contact_name": "Vikram Shah", "contact_email": "payables@orion-tech.example",
+     "invoices": [
+       {"invoice_number": "DEMO-INV-2001", "amount": "100000.00", "amount_display": "₹1,00,000.00", "days_overdue": 40}
+     ]},
+    {"customer_id": "DEMO-C03", "customer_name": "Lotus Industries", "account_manager": "Rajesh Verma", "contact_name": "Meera Iyer", "contact_email": "finance@lotus-industries.example",
+     "invoices": [
+       {"invoice_number": "DEMO-INV-3001", "amount": "75000.00", "amount_display": "₹75,000.00", "days_overdue": 50}
+     ]},
+    {"customer_id": "DEMO-C04", "customer_name": "Sunrise Retail", "account_manager": "Priya Nair", "contact_name": "Karan Mehta", "contact_email": "accounts@sunrise-retail.example",
+     "invoices": [
+       {"invoice_number": "DEMO-INV-4001", "amount": "60000.00", "amount_display": "₹60,000.00", "days_overdue": 20}
+     ]},
+    {"customer_id": "DEMO-C05", "customer_name": "Meghna Pharma", "account_manager": "Rajesh Verma", "contact_name": "Sunita Ghosh", "contact_email": "ap@meghna-pharma.example",
+     "invoices": [
+       {"invoice_number": "DEMO-INV-5001", "amount": "240000.00", "amount_display": "₹2,40,000.00", "days_overdue": 75},
+       {"invoice_number": "DEMO-INV-5002", "amount": "110000.00", "amount_display": "₹1,10,000.00", "days_overdue": 62}
+     ]},
+    {"customer_id": "DEMO-C06", "customer_name": "Indus Logistics", "account_manager": "Priya Nair", "contact_name": "Arjun Malhotra", "contact_email": "payables@indus-logistics.example",
+     "invoices": [
+       {"invoice_number": "DEMO-INV-6001", "amount": "42000.00", "amount_display": "₹42,000.00", "days_overdue": 12}
+     ]},
+    {"customer_id": "DEMO-C07", "customer_name": "Coastal Foods", "account_manager": "Rajesh Verma", "contact_name": "Fatima Sheikh", "contact_email": "accounts@coastal-foods.example",
+     "invoices": [
+       {"invoice_number": "DEMO-INV-7001", "amount": "90000.00", "amount_display": "₹90,000.00", "days_overdue": 35}
+     ]},
+    {"customer_id": "DEMO-C08", "customer_name": "Zenith Software", "account_manager": "Priya Nair", "contact_name": "Rohan Kapoor", "contact_email": "ap@zenith-software.example",
+     "invoices": [
+       {"invoice_number": "DEMO-INV-8001", "amount": "55000.00", "amount_display": "₹55,000.00", "days_overdue": 8}
+     ]},
+    {"customer_id": "DEMO-C09", "customer_name": "Apex Retail", "account_manager": "Rajesh Verma", "contact_name": "Neha Joshi", "contact_email": "finance@apex-retail.example",
+     "invoices": [
+       {"invoice_number": "DEMO-INV-9001", "amount": "150000.00", "amount_display": "₹1,50,000.00", "days_overdue": 28}
+     ]},
+    {"customer_id": "DEMO-C10", "customer_name": "Nimbus Cloud", "account_manager": "Priya Nair", "contact_name": "Siddharth Rao", "contact_email": "ap@nimbus-cloud.example",
+     "invoices": [
+       {"invoice_number": "DEMO-INV-9101", "amount": "70000.00", "amount_display": "₹70,000.00", "days_overdue": 0}
+     ]}
+  ],
+  "email_templates": [
+    {"id": "paid", "label": "We paid yesterday", "subject": "{invoice} paid", "body": "Hello {am_first}, we paid {invoice} ({amount}) yesterday. UTR DEMO-UTR-77. Please update your records. {contact_name}, {customer_name}"},
+    {"id": "dispute", "label": "We dispute this invoice", "subject": "Dispute on {invoice}", "body": "Hi {am_first}, we dispute {invoice}: the quantity billed does not match our purchase order. Please hold collections on this invoice until it is reviewed. {contact_name}, {customer_name}"},
+    {"id": "promise", "label": "We will pay on a date", "subject": "{invoice} payment date", "body": "Hi {am_first}, apologies for the delay on {invoice}. We will pay the full {amount} on {promise_date}. {contact_name}, {customer_name}"}
+  ],
+  "promise_date_display": "2 December 2026",
+  "teams": {"configured": false},
+  "latest_run_id": null,
+  "active_job": null
+}
